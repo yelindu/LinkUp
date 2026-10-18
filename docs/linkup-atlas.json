@@ -1,0 +1,102 @@
+{
+  "texture": "linkup_atlas.png",
+  "width": 512,
+  "height": 512,
+  "cellSize": 128,
+  "columns": 4,
+  "rows": 4,
+  "origin": "top-left",
+  "method": "Deterministic packing of the nine original image_gen sprites, resized with preserved alpha",
+  "frames": {
+    "fruit_apple": {
+      "column": 0,
+      "row": 0,
+      "x": 0,
+      "y": 0,
+      "width": 128,
+      "height": 128,
+      "padding": 8,
+      "rotated": false
+    },
+    "fruit_banana": {
+      "column": 1,
+      "row": 0,
+      "x": 128,
+      "y": 0,
+      "width": 128,
+      "height": 128,
+      "padding": 8,
+      "rotated": false
+    },
+    "fruit_grape": {
+      "column": 2,
+      "row": 0,
+      "x": 256,
+      "y": 0,
+      "width": 128,
+      "height": 128,
+      "padding": 8,
+      "rotated": false
+    },
+    "fruit_strawberry": {
+      "column": 3,
+      "row": 0,
+      "x": 384,
+      "y": 0,
+      "width": 128,
+      "height": 128,
+      "padding": 8,
+      "rotated": false
+    },
+    "fruit_watermelon": {
+      "column": 0,
+      "row": 1,
+      "x": 0,
+      "y": 128,
+      "width": 128,
+      "height": 128,
+      "padding": 8,
+      "rotated": false
+    },
+    "fruit_orange": {
+      "column": 1,
+      "row": 1,
+      "x": 128,
+      "y": 128,
+      "width": 128,
+      "height": 128,
+      "padding": 8,
+      "rotated": false
+    },
+    "tile_base": {
+      "column": 2,
+      "row": 1,
+      "x": 256,
+      "y": 128,
+      "width": 128,
+      "height": 128,
+      "padding": 8,
+      "rotated": false
+    },
+    "tutorial_hand": {
+      "column": 3,
+      "row": 1,
+      "x": 384,
+      "y": 128,
+      "width": 128,
+      "height": 128,
+      "padding": 8,
+      "rotated": false
+    },
+    "particle_star": {
+      "column": 0,
+      "row": 2,
+      "x": 0,
+      "y": 256,
+      "width": 128,
+      "height": 128,
+      "padding": 8,
+      "rotated": false
+    }
+  }
+}

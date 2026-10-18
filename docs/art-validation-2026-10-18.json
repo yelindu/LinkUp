@@ -1,0 +1,92 @@
+[
+  {
+    "name": "fruit_apple",
+    "file": "C:\\Users\\30326\\Desktop\\LinkUp\\assets\\resources\\fruits\\fruit_apple.png",
+    "width": 1254,
+    "height": 1254,
+    "bytes": 1076054,
+    "transparentSamples": 5787,
+    "visibleSamples": 5238,
+    "sha256": "864CB73694EF4057E021A97926CCDAFAF0EEBB9156C62A115E0366D75EE5D950"
+  },
+  {
+    "name": "fruit_banana",
+    "file": "C:\\Users\\30326\\Desktop\\LinkUp\\assets\\resources\\fruits\\fruit_banana.png",
+    "width": 1254,
+    "height": 1254,
+    "bytes": 826319,
+    "transparentSamples": 7026,
+    "visibleSamples": 3999,
+    "sha256": "5BB9F2AEFBBFF30AD3AF9405B286EB15C70A7F346292DF177202EFF3D57BA8C7"
+  },
+  {
+    "name": "fruit_grape",
+    "file": "C:\\Users\\30326\\Desktop\\LinkUp\\assets\\resources\\fruits\\fruit_grape.png",
+    "width": 1254,
+    "height": 1254,
+    "bytes": 1115625,
+    "transparentSamples": 6510,
+    "visibleSamples": 4515,
+    "sha256": "C96FC7C7E24AD8F965D1A16584FC92A4937E79F56927C7E78F3D8144219B6413"
+  },
+  {
+    "name": "fruit_strawberry",
+    "file": "C:\\Users\\30326\\Desktop\\LinkUp\\assets\\resources\\fruits\\fruit_strawberry.png",
+    "width": 1254,
+    "height": 1254,
+    "bytes": 1128579,
+    "transparentSamples": 6246,
+    "visibleSamples": 4779,
+    "sha256": "F13DE77CB84B858592AAA39DF4913CD413CC69D1324633EDD01D1D71CF3B4045"
+  },
+  {
+    "name": "fruit_watermelon",
+    "file": "C:\\Users\\30326\\Desktop\\LinkUp\\assets\\resources\\fruits\\fruit_watermelon.png",
+    "width": 1254,
+    "height": 1254,
+    "bytes": 1209598,
+    "transparentSamples": 6399,
+    "visibleSamples": 4626,
+    "sha256": "1779777B7F74656F5DAF9C3E57369655CCCF8F54EB1A0597A9F7218D1D16D6AA"
+  },
+  {
+    "name": "fruit_orange",
+    "file": "C:\\Users\\30326\\Desktop\\LinkUp\\assets\\resources\\fruits\\fruit_orange.png",
+    "width": 1254,
+    "height": 1254,
+    "bytes": 1208528,
+    "transparentSamples": 5477,
+    "visibleSamples": 5548,
+    "sha256": "0D38C2935414CB240FA114A009412BB2D04C4C813146D3B88A34ACC3D2988915"
+  },
+  {
+    "name": "tile_base",
+    "file": "C:\\Users\\30326\\Desktop\\LinkUp\\assets\\resources\\ui\\tile_base.png",
+    "width": 1254,
+    "height": 1254,
+    "bytes": 1107956,
+    "transparentSamples": 4362,
+    "visibleSamples": 6663,
+    "sha256": "1F54EA917BC2B9A249242FB7C8EF8208184622824FB1F9C0D26FC2445F143033"
+  },
+  {
+    "name": "tutorial_hand",
+    "file": "C:\\Users\\30326\\Desktop\\LinkUp\\assets\\resources\\ui\\tutorial_hand.png",
+    "width": 1254,
+    "height": 1254,
+    "bytes": 686199,
+    "transparentSamples": 7670,
+    "visibleSamples": 3355,
+    "sha256": "A116F4C89226E229BB7C776CBEB34724604BA7BBB6549534C9846DA322E43031"
+  },
+  {
+    "name": "particle_star",
+    "file": "C:\\Users\\30326\\Desktop\\LinkUp\\assets\\resources\\fx\\particle_star.png",
+    "width": 1254,
+    "height": 1254,
+    "bytes": 443165,
+    "transparentSamples": 9021,
+    "visibleSamples": 2004,
+    "sha256": "6D54FE24D3ED9064C748864BE7577E085C7BF5667C3EED703D6047E227692007"
+  }
+]

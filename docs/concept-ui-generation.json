@@ -1,0 +1,118 @@
+{
+  "date": "2026-10-18",
+  "generator": "built-in image_gen",
+  "reference": "C:/Users/30326/Desktop/LinkUp/docs/concepts/linkup-gameplay-concept.png",
+  "assets": [
+    {
+      "name": "background",
+      "folder": "backgrounds",
+      "width": 360,
+      "height": 640,
+      "transparent": false,
+      "subject": "Extract/recreate ONLY the empty portrait background. Warm ivory cream paper-like surface with extremely subtle texture, pale mint and pale peach soft abstract circles at outer edges and a few sparse green leaves near corners. The entire central 80% should stay very quiet and pale ivory for gameplay readability. Portrait 9:16. OPAQUE background. Remove all text, logo, HUD, tiles, fruits, buttons, sparkles and hand; no empty board silhouettes or tile marks.",
+      "source": "C:\\Users\\30326\\.codex\\generated_images\\01a14d62-3f5b-7e61-969a-eadfe50da839\\exec-f41d0c5f-54f7-4409-a2c6-95ab3bfeb7b7.png",
+      "prompt": "Use case: background-extraction. The input image is a visual reference for a Cocos Creator LinkUp game UI. Create ONE isolated reusable production asset derived from that exact screen. Match its glossy rounded casual mobile game styling, warm cream palette, soft bevels, upper-left highlights and restrained warm shadows. Do not reproduce the whole screenshot. No presentation board, no watermark, no unwanted text, no other UI parts. Extract/recreate ONLY the empty portrait background. Warm ivory cream paper-like surface with extremely subtle texture, pale mint and pale peach soft abstract circles at outer edges and a few sparse green leaves near corners. The entire central 80% should stay very quiet and pale ivory for gameplay readability. Portrait 9:16. OPAQUE background. Remove all text, logo, HUD, tiles, fruits, buttons, sparkles and hand; no empty board silhouettes or tile marks."
+    },
+    {
+      "name": "logo_link_up",
+      "folder": "branding",
+      "width": 384,
+      "height": 112,
+      "transparent": true,
+      "subject": "Extract/recreate ONLY the top LINK UP wordmark. Exact text 'LINK UP', chunky rounded golden-yellow LINK and fresh green UP, dimensional warm brown outlines and soft bevels, a small green leaf at each side like reference. Horizontal composition, very tight but safe crop with transparent margins, genuine transparent background. No panel or extra text.",
+      "source": "C:\\Users\\30326\\.codex\\generated_images\\01a14d62-3f5b-7e61-969a-eadfe50da839\\exec-690b93c8-91ad-4e43-9093-f35788f2687e.png",
+      "prompt": "Use case: background-extraction. The input image is a visual reference for a Cocos Creator LinkUp game UI. Create ONE isolated reusable production asset derived from that exact screen. Match its glossy rounded casual mobile game styling, warm cream palette, soft bevels, upper-left highlights and restrained warm shadows. Do not reproduce the whole screenshot. No presentation board, no watermark, no unwanted text, no other UI parts. Extract/recreate ONLY the top LINK UP wordmark. Exact text 'LINK UP', chunky rounded golden-yellow LINK and fresh green UP, dimensional warm brown outlines and soft bevels, a small green leaf at each side like reference. Horizontal composition, very tight but safe crop with transparent margins, genuine transparent background. No panel or extra text."
+    },
+    {
+      "name": "hud_panel",
+      "folder": "panels",
+      "width": 512,
+      "height": 72,
+      "transparent": true,
+      "subject": "Extract/recreate ONLY the wide empty ivory rounded capsule panel behind the timer and progress bar. Front view, long horizontal 7:1 shape, gentle cream fill, soft upper-left shine, subtle warm lower edge bevel and restrained short shadow. Completely empty uniform central surface; NO clock, numbers, progress bar, badge, icons, separators or text. Transparent outside the silhouette. Suitable for nine-slice use.",
+      "source": "C:\\Users\\30326\\.codex\\generated_images\\01a14d62-3f5b-7e61-969a-eadfe50da839\\exec-39c527ee-c1a7-4abe-8134-14500391f177.png",
+      "prompt": "Use case: background-extraction. The input image is a visual reference for a Cocos Creator LinkUp game UI. Create ONE isolated reusable production asset derived from that exact screen. Match its glossy rounded casual mobile game styling, warm cream palette, soft bevels, upper-left highlights and restrained warm shadows. Do not reproduce the whole screenshot. No presentation board, no watermark, no unwanted text, no other UI parts. Extract/recreate ONLY the wide empty ivory rounded capsule panel behind the timer and progress bar. Front view, long horizontal 7:1 shape, gentle cream fill, soft upper-left shine, subtle warm lower edge bevel and restrained short shadow. Completely empty uniform central surface; NO clock, numbers, progress bar, badge, icons, separators or text. Transparent outside the silhouette. Suitable for nine-slice use."
+    },
+    {
+      "name": "button_hint_base",
+      "folder": "buttons",
+      "width": 256,
+      "height": 96,
+      "transparent": true,
+      "subject": "Extract/recreate ONLY the mint-green rounded pill button body from the bottom Hint button. Rich turquoise lower rim, soft bright mint upper-left shine, subtle dimensional bevel and restrained short shadow, front view horizontal pill roughly 2.7:1 aspect. Center is completely blank. Remove the lightbulb and ALL text. Transparent background outside button.",
+      "source": "C:\\Users\\30326\\.codex\\generated_images\\01a14d62-3f5b-7e61-969a-eadfe50da839\\exec-c8008ea3-0cfc-42f9-b1ad-20b6a18c2ba2.png",
+      "prompt": "Use case: background-extraction. The input image is a visual reference for a Cocos Creator LinkUp game UI. Create ONE isolated reusable production asset derived from that exact screen. Match its glossy rounded casual mobile game styling, warm cream palette, soft bevels, upper-left highlights and restrained warm shadows. Do not reproduce the whole screenshot. No presentation board, no watermark, no unwanted text, no other UI parts. Extract/recreate ONLY the mint-green rounded pill button body from the bottom Hint button. Rich turquoise lower rim, soft bright mint upper-left shine, subtle dimensional bevel and restrained short shadow, front view horizontal pill roughly 2.7:1 aspect. Center is completely blank. Remove the lightbulb and ALL text. Transparent background outside button."
+    },
+    {
+      "name": "button_shuffle_base",
+      "folder": "buttons",
+      "width": 256,
+      "height": 96,
+      "transparent": true,
+      "subject": "Extract/recreate ONLY the sky-blue rounded pill button body from the bottom Shuffle button. Rich blue lower rim, bright cyan upper-left shine, subtle dimensional bevel and restrained short shadow, front view horizontal pill roughly 2.7:1 aspect. Center is completely blank. Remove arrows and ALL text. Transparent background outside button.",
+      "source": "C:\\Users\\30326\\.codex\\generated_images\\01a14d62-3f5b-7e61-969a-eadfe50da839\\exec-6066328d-1311-4850-b655-9a0c9b017ea4.png",
+      "prompt": "Use case: background-extraction. The input image is a visual reference for a Cocos Creator LinkUp game UI. Create ONE isolated reusable production asset derived from that exact screen. Match its glossy rounded casual mobile game styling, warm cream palette, soft bevels, upper-left highlights and restrained warm shadows. Do not reproduce the whole screenshot. No presentation board, no watermark, no unwanted text, no other UI parts. Extract/recreate ONLY the sky-blue rounded pill button body from the bottom Shuffle button. Rich blue lower rim, bright cyan upper-left shine, subtle dimensional bevel and restrained short shadow, front view horizontal pill roughly 2.7:1 aspect. Center is completely blank. Remove arrows and ALL text. Transparent background outside button."
+    },
+    {
+      "name": "icon_clock",
+      "folder": "icons",
+      "width": 64,
+      "height": 64,
+      "transparent": true,
+      "subject": "Extract/recreate ONLY the small gold-orange alarm clock icon to the left of timer. Cream round clock face, two simple brown hands, round orange-gold body, small top bells and tiny feet. No digits on dial, no text, no timer numbers. Center one compact icon, transparent background, about 12% padding, strong legible silhouette.",
+      "source": "C:\\Users\\30326\\.codex\\generated_images\\01a14d62-3f5b-7e61-969a-eadfe50da839\\exec-4a03a553-b0e8-4b99-9af2-a93f83da996c.png",
+      "prompt": "Use case: background-extraction. The input image is a visual reference for a Cocos Creator LinkUp game UI. Create ONE isolated reusable production asset derived from that exact screen. Match its glossy rounded casual mobile game styling, warm cream palette, soft bevels, upper-left highlights and restrained warm shadows. Do not reproduce the whole screenshot. No presentation board, no watermark, no unwanted text, no other UI parts. Extract/recreate ONLY the small gold-orange alarm clock icon to the left of timer. Cream round clock face, two simple brown hands, round orange-gold body, small top bells and tiny feet. No digits on dial, no text, no timer numbers. Center one compact icon, transparent background, about 12% padding, strong legible silhouette."
+    },
+    {
+      "name": "icon_hint",
+      "folder": "icons",
+      "width": 64,
+      "height": 64,
+      "transparent": true,
+      "subject": "Extract/recreate ONLY the golden lightbulb icon from the Hint button. Warm glowing yellow bulb body, tiny pale highlight, turquoise-gray short socket, five short golden rays around it, all inside icon frame. No button, no text. Centered, transparent background with 12% margins, crisp at small size.",
+      "source": "C:\\Users\\30326\\.codex\\generated_images\\01a14d62-3f5b-7e61-969a-eadfe50da839\\exec-5c7fcff0-2114-44ff-894d-16267e069ac9.png",
+      "prompt": "Use case: background-extraction. The input image is a visual reference for a Cocos Creator LinkUp game UI. Create ONE isolated reusable production asset derived from that exact screen. Match its glossy rounded casual mobile game styling, warm cream palette, soft bevels, upper-left highlights and restrained warm shadows. Do not reproduce the whole screenshot. No presentation board, no watermark, no unwanted text, no other UI parts. Extract/recreate ONLY the golden lightbulb icon from the Hint button. Warm glowing yellow bulb body, tiny pale highlight, turquoise-gray short socket, five short golden rays around it, all inside icon frame. No button, no text. Centered, transparent background with 12% margins, crisp at small size."
+    },
+    {
+      "name": "icon_shuffle",
+      "folder": "icons",
+      "width": 64,
+      "height": 64,
+      "transparent": true,
+      "subject": "Extract/recreate ONLY the shuffle crossed arrows icon from blue button. Exactly two crossing bent arrows, white satin faces and a medium blue dimensional rim, pointed arrowheads one upward-right and one downward-right. No button, no lettering. Centered compact icon, transparent background, 12% safe margin, readable at 32px.",
+      "source": "C:\\Users\\30326\\.codex\\generated_images\\01a14d62-3f5b-7e61-969a-eadfe50da839\\exec-5eb3c220-71cd-4b9b-8faf-05ab8d551bea.png",
+      "prompt": "Use case: background-extraction. The input image is a visual reference for a Cocos Creator LinkUp game UI. Create ONE isolated reusable production asset derived from that exact screen. Match its glossy rounded casual mobile game styling, warm cream palette, soft bevels, upper-left highlights and restrained warm shadows. Do not reproduce the whole screenshot. No presentation board, no watermark, no unwanted text, no other UI parts. Extract/recreate ONLY the shuffle crossed arrows icon from blue button. Exactly two crossing bent arrows, white satin faces and a medium blue dimensional rim, pointed arrowheads one upward-right and one downward-right. No button, no lettering. Centered compact icon, transparent background, 12% safe margin, readable at 32px."
+    },
+    {
+      "name": "icon_pairs",
+      "folder": "icons",
+      "width": 64,
+      "height": 64,
+      "transparent": true,
+      "subject": "Extract/recreate ONLY the small paired-tile icon at top right beside 16. Two overlapping ivory rounded square mini tiles, warm brown-orange outline, one offset behind the other and both slightly tilted. No number, no HUD badge, no fruits. Single centered icon with 12% transparent margin.",
+      "source": "C:\\Users\\30326\\.codex\\generated_images\\01a14d62-3f5b-7e61-969a-eadfe50da839\\exec-918d26fb-802a-4470-b844-45715cf15f34.png",
+      "prompt": "Use case: background-extraction. The input image is a visual reference for a Cocos Creator LinkUp game UI. Create ONE isolated reusable production asset derived from that exact screen. Match its glossy rounded casual mobile game styling, warm cream palette, soft bevels, upper-left highlights and restrained warm shadows. Do not reproduce the whole screenshot. No presentation board, no watermark, no unwanted text, no other UI parts. Extract/recreate ONLY the small paired-tile icon at top right beside 16. Two overlapping ivory rounded square mini tiles, warm brown-orange outline, one offset behind the other and both slightly tilted. No number, no HUD badge, no fruits. Single centered icon with 12% transparent margin."
+    },
+    {
+      "name": "tile_selected_frame",
+      "folder": "board",
+      "width": 128,
+      "height": 128,
+      "transparent": true,
+      "subject": "Extract/recreate ONLY the highlighted tile selection border around the first two apple cells: one square with generously rounded corners, narrow bright mint-green inner outline and thin warm yellow outer outline, subtle controlled glow. Genuine fully transparent center so a fruit tile can show through. No cream fill, NO fruit, NO sparks, NO hand, no connecting line. Front view square, about 8% outer padding, border thickness equivalent to 3px at 128x128 final.",
+      "source": "C:\\Users\\30326\\.codex\\generated_images\\01a14d62-3f5b-7e61-969a-eadfe50da839\\exec-c7b88718-d010-4740-b294-f639eb8e7ba5.png",
+      "prompt": "Use case: background-extraction. The input image is a visual reference for a Cocos Creator LinkUp game UI. Create ONE isolated reusable production asset derived from that exact screen. Match its glossy rounded casual mobile game styling, warm cream palette, soft bevels, upper-left highlights and restrained warm shadows. Do not reproduce the whole screenshot. No presentation board, no watermark, no unwanted text, no other UI parts. Extract/recreate ONLY the highlighted tile selection border around the first two apple cells: one square with generously rounded corners, narrow bright mint-green inner outline and thin warm yellow outer outline, subtle controlled glow. Genuine fully transparent center so a fruit tile can show through. No cream fill, NO fruit, NO sparks, NO hand, no connecting line. Front view square, about 8% outer padding, border thickness equivalent to 3px at 128x128 final.",
+      "editPrompt": "Edit ONLY this selection frame. Make the border dramatically thinner and lighter: a flat rounded square outline, narrow mint-green line plus an even narrower warm yellow outer edge, total visible solid border thickness about 4% of the square width. Keep a very large genuinely transparent empty center occupying at least 84% of both width and height. The center must have NO fill or fog. Remove the thick golden inflated tube and all heavy bevels. Keep slight soft outer glow only, tightly confined to the edge. Same square silhouette, same green and yellow palette, isolated on genuine transparent background, no icons, no text. This will overlay a fruit tile in a small casual puzzle game; the frame must not hide the fruit. Asset type: game UI selection outline."
+    },
+    {
+      "name": "text_nice_match",
+      "folder": "branding",
+      "width": 384,
+      "height": 80,
+      "transparent": true,
+      "subject": "Extract/recreate ONLY the decorative text 'NICE MATCH!' from below the board. Exact uppercase lettering, rounded chunky playful golden-yellow letters, warm orange lower bevel and brown outline, restrained soft shadow. Remove all surrounding sparkles, no panel, no other text. One centered horizontal line, transparent background, safe narrow margins.",
+      "source": "C:\\Users\\30326\\.codex\\generated_images\\01a14d62-3f5b-7e61-969a-eadfe50da839\\exec-62da7913-4515-4862-a097-bb7471ccb679.png",
+      "prompt": "Use case: background-extraction. The input image is a visual reference for a Cocos Creator LinkUp game UI. Create ONE isolated reusable production asset derived from that exact screen. Match its glossy rounded casual mobile game styling, warm cream palette, soft bevels, upper-left highlights and restrained warm shadows. Do not reproduce the whole screenshot. No presentation board, no watermark, no unwanted text, no other UI parts. Extract/recreate ONLY the decorative text 'NICE MATCH!' from below the board. Exact uppercase lettering, rounded chunky playful golden-yellow letters, warm orange lower bevel and brown outline, restrained soft shadow. Remove all surrounding sparkles, no panel, no other text. One centered horizontal line, transparent background, safe narrow margins."
+    }
+  ]
+}

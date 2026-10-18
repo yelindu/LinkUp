@@ -1,0 +1,61 @@
+{
+  "generator": "built-in image_gen",
+  "date": "2026-10-18",
+  "styleReference": "C:/Users/30326/.codex/generated_images/01a14d62-3f5b-7e61-969a-eadfe50da839/exec-bb02d195-235b-447c-bbf5-fc73b51c4f02.png",
+  "assets": [
+    {
+      "name": "fruit_apple",
+      "folder": "fruits",
+      "source": "C:/Users/30326/.codex/generated_images/01a14d62-3f5b-7e61-969a-eadfe50da839/exec-bb02d195-235b-447c-bbf5-fc73b51c4f02.png",
+      "prompt": "Use case: stylized-concept. Asset type: production-ready single fruit sprite for a Cocos Creator LinkUp matching game. Generate exactly ONE red apple with a short brown stem and ONE fresh green leaf. Consistent art direction for the entire kit: polished casual mobile puzzle game, rounded chunky silhouette, clean 2D illustration with soft 2.5D volume, vivid but tasteful color, gentle upper-left broad highlight, minimal fine detail, subtle darker contour made from local color (no black heavy stroke), friendly toy-like satin surface, front view with slight top visibility. Composition: square canvas, object centered, visual center at canvas center, fruit occupies around 72% width and 74% height including leaf, generous transparent margins. Genuine transparent alpha background. No ground plane, no cast shadow outside the fruit, no card or tile, no surrounding glow, no sparkles, no text, no numbers, no watermark, no faces, no additional fruit. Crisp readable at 64px. Deliver PNG sprite, ideally 256x256 pixels. This apple will be the master style reference for subsequent banana, grape, strawberry, watermelon and orange icons."
+    },
+    {
+      "name": "fruit_banana",
+      "folder": "fruits",
+      "source": "C:\\Users\\30326\\.codex\\generated_images\\01a14d62-3f5b-7e61-969a-eadfe50da839\\exec-8dd3d36f-8d5d-46cd-89d1-d50ee3c54ddf.png",
+      "prompt": "Use case: stylized-concept. Create ONE standalone production sprite for the same Cocos Creator LinkUp casual fruit puzzle kit. Input image is a STYLE REFERENCE ONLY, not an object to include. Match its rounded plump forms, smooth richly colored soft volume, upper-left broad highlight, saturated casual mobile game look, crisp readable silhouette and locally colored darker edges. Center subject on square canvas with comfortable 12% transparent margin, consistent visual weight with reference. Real transparent alpha background, no floor or external cast shadow, no card, no text or watermark, no face, no additional objects. Prefer 256x256 PNG sprite. Subject: ONE small bunch of two connected bright yellow bananas, curved distinctive crescent silhouette, subtle brown tips, completely unpeeled. Exactly one compact bunch sprite."
+    },
+    {
+      "name": "fruit_grape",
+      "folder": "fruits",
+      "source": "C:\\Users\\30326\\.codex\\generated_images\\01a14d62-3f5b-7e61-969a-eadfe50da839\\exec-0cd4cad8-c151-4abc-9b24-c0532493458e.png",
+      "prompt": "Use case: stylized-concept. Create ONE standalone production sprite for the same Cocos Creator LinkUp casual fruit puzzle kit. Input image is a STYLE REFERENCE ONLY, not an object to include. Match its rounded plump forms, smooth richly colored soft volume, upper-left broad highlight, saturated casual mobile game look, crisp readable silhouette and locally colored darker edges. Center subject on square canvas with comfortable 12% transparent margin, consistent visual weight with reference. Real transparent alpha background, no floor or external cast shadow, no card, no text or watermark, no face, no additional objects. Prefer 256x256 PNG sprite. Subject: ONE compact bunch of rich purple grapes, clearly separated round plump grapes, short green stem and one small green leaf, triangular bunch silhouette."
+    },
+    {
+      "name": "fruit_strawberry",
+      "folder": "fruits",
+      "source": "C:\\Users\\30326\\.codex\\generated_images\\01a14d62-3f5b-7e61-969a-eadfe50da839\\exec-09795bda-f176-4576-8922-7809e998d4b4.png",
+      "prompt": "Use case: stylized-concept. Create ONE standalone production sprite for the same Cocos Creator LinkUp casual fruit puzzle kit. Input image is a STYLE REFERENCE ONLY, not an object to include. Match its rounded plump forms, smooth richly colored soft volume, upper-left broad highlight, saturated casual mobile game look, crisp readable silhouette and locally colored darker edges. Center subject on square canvas with comfortable 12% transparent margin, consistent visual weight with reference. Real transparent alpha background, no floor or external cast shadow, no card, no text or watermark, no face, no additional objects. Prefer 256x256 PNG sprite. Subject: ONE ripe bright red strawberry with simple yellow seed marks and a compact green leafy cap, rounded triangular silhouette."
+    },
+    {
+      "name": "fruit_watermelon",
+      "folder": "fruits",
+      "source": "C:\\Users\\30326\\.codex\\generated_images\\01a14d62-3f5b-7e61-969a-eadfe50da839\\exec-b0e84da6-d140-4cd7-8988-1c03ba6eb51c.png",
+      "prompt": "Use case: stylized-concept. Create ONE standalone production sprite for the same Cocos Creator LinkUp casual fruit puzzle kit. Input image is a STYLE REFERENCE ONLY, not an object to include. Match its rounded plump forms, smooth richly colored soft volume, upper-left broad highlight, saturated casual mobile game look, crisp readable silhouette and locally colored darker edges. Center subject on square canvas with comfortable 12% transparent margin, consistent visual weight with reference. Real transparent alpha background, no floor or external cast shadow, no card, no text or watermark, no face, no additional objects. Prefer 256x256 PNG sprite. Subject: ONE triangular wedge of watermelon, upright cut red face with a few bold dark seeds, pale inner rind and curved green outer rind at the bottom; clean iconic wedge silhouette."
+    },
+    {
+      "name": "fruit_orange",
+      "folder": "fruits",
+      "source": "C:\\Users\\30326\\.codex\\generated_images\\01a14d62-3f5b-7e61-969a-eadfe50da839\\exec-d93c1fc6-da00-4d73-a89c-fb2a7ba72e1c.png",
+      "prompt": "Use case: stylized-concept. Create ONE standalone production sprite for the same Cocos Creator LinkUp casual fruit puzzle kit. Input image is a STYLE REFERENCE ONLY, not an object to include. Match its rounded plump forms, smooth richly colored soft volume, upper-left broad highlight, saturated casual mobile game look, crisp readable silhouette and locally colored darker edges. Center subject on square canvas with comfortable 12% transparent margin, consistent visual weight with reference. Real transparent alpha background, no floor or external cast shadow, no card, no text or watermark, no face, no additional objects. Prefer 256x256 PNG sprite. Subject: ONE whole round orange, simple subtly textured bright orange peel, short stem and ONE small green leaf; avoid apple-like red coloring."
+    },
+    {
+      "name": "tile_base",
+      "folder": "ui",
+      "source": "C:\\Users\\30326\\.codex\\generated_images\\01a14d62-3f5b-7e61-969a-eadfe50da839\\exec-e10cc802-40a8-4eb7-90d2-32b34dd09d47.png",
+      "prompt": "Use case: stylized-concept. Create ONE standalone production sprite for the same Cocos Creator LinkUp casual fruit puzzle kit. Input image is a STYLE REFERENCE ONLY, not an object to include. Match its rounded plump forms, smooth richly colored soft volume, upper-left broad highlight, saturated casual mobile game look, crisp readable silhouette and locally colored darker edges. Center subject on square canvas with comfortable 12% transparent margin, consistent visual weight with reference. Real transparent alpha background, no floor or external cast shadow, no card, no text or watermark, no face, no additional objects. Prefer 256x256 PNG sprite. Subject: ONE EMPTY rounded square ivory-white game tile, viewed straight-on, generously rounded corners, soft glossy upper-left highlight, very subtle warm cream edge bevel with mild thickness visible along bottom. Large blank uniform light cream center for overlaying fruit sprites. Fill about 80% of canvas. No fruit, no symbols, no external drop shadow."
+    },
+    {
+      "name": "tutorial_hand",
+      "folder": "ui",
+      "source": "C:\\Users\\30326\\.codex\\generated_images\\01a14d62-3f5b-7e61-969a-eadfe50da839\\exec-0841746e-53f0-4c07-88d9-67ca54916717.png",
+      "prompt": "Use case: stylized-concept. Create ONE standalone production sprite for the same Cocos Creator LinkUp casual fruit puzzle kit. Input image is a STYLE REFERENCE ONLY, not an object to include. Match its rounded plump forms, smooth richly colored soft volume, upper-left broad highlight, saturated casual mobile game look, crisp readable silhouette and locally colored darker edges. Center subject on square canvas with comfortable 12% transparent margin, consistent visual weight with reference. Real transparent alpha background, no floor or external cast shadow, no card, no text or watermark, no face, no additional objects. Prefer 256x256 PNG sprite. Subject: ONE friendly white cartoon glove pointer hand, index finger pointing straight UP, other three fingers folded naturally, thumb visible, short simple cuff, light cool-gray shading, rounded plump forms, clean darker lavender outline for legibility on light backgrounds. Center the entire hand fully in frame. This is an instructional cursor, no wrist or arm, no sparkles."
+    },
+    {
+      "name": "particle_star",
+      "folder": "fx",
+      "source": "C:\\Users\\30326\\.codex\\generated_images\\01a14d62-3f5b-7e61-969a-eadfe50da839\\exec-bb753d23-2666-4297-ab02-259601afd53f.png",
+      "prompt": "Use case: stylized-concept. Create ONE standalone production sprite for the same Cocos Creator LinkUp casual fruit puzzle kit. Input image is a STYLE REFERENCE ONLY, not an object to include. Match its rounded plump forms, smooth richly colored soft volume, upper-left broad highlight, saturated casual mobile game look, crisp readable silhouette and locally colored darker edges. Center subject on square canvas with comfortable 12% transparent margin, consistent visual weight with reference. Real transparent alpha background, no floor or external cast shadow, no card, no text or watermark, no face, no additional objects. Prefer 256x256 PNG sprite. Subject: ONE simple golden yellow four-point sparkle star, elongated smooth tapering points, warm orange edge shading, brighter pale-yellow center, strong clean silhouette and minimal detail suitable for a tiny particle. No surrounding glow, no other stars."
+    }
+  ]
+}
