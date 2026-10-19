@@ -1,0 +1,83 @@
+{
+  "date": "2026-10-19",
+  "count": 6,
+  "totalBytes": 593329,
+  "checks": [
+    "PNG decode",
+    "target dimensions",
+    "alpha channel retained",
+    "transparent outer padding",
+    "visible subject",
+    "visual overview reviewed",
+    "installed files match prepared files",
+    "75 existing files unchanged"
+  ],
+  "assets": [
+    {
+      "name": "pet_waiting",
+      "path": "assets/resources/Picture/pet_rescue/pets/pet_waiting.png",
+      "width": 384,
+      "height": 384,
+      "alpha": true,
+      "visiblePixels": 90347,
+      "nearOpaquePixels": 86672,
+      "bytes": 241484,
+      "sha256": "50de1625987ab701cbfe3e3bd9c42ab7025fc7622afaaaecf6114d2e37df0758"
+    },
+    {
+      "name": "pet_rescued",
+      "path": "assets/resources/Picture/pet_rescue/pets/pet_rescued.png",
+      "width": 384,
+      "height": 384,
+      "alpha": true,
+      "visiblePixels": 78690,
+      "nearOpaquePixels": 74649,
+      "bytes": 218802,
+      "sha256": "d64ec06496c1ae71d222d5bcac8d7e691951907ee55b762dbf5fb778258bba7e"
+    },
+    {
+      "name": "mission_panel",
+      "path": "assets/resources/Picture/pet_rescue/panels/mission_panel.png",
+      "width": 672,
+      "height": 224,
+      "alpha": true,
+      "visiblePixels": 135072,
+      "nearOpaquePixels": 132244,
+      "bytes": 110843,
+      "sha256": "e1fa9bb4576a667a8c2c5d8263ac28371c07ed7777f7d34508fca46bfc2ccb20"
+    },
+    {
+      "name": "icon_complete",
+      "path": "assets/resources/Picture/pet_rescue/icons/icon_complete.png",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "visiblePixels": 2823,
+      "nearOpaquePixels": 2465,
+      "bytes": 9042,
+      "sha256": "b0863efe9698900b4d04b948322ca51bb841252064174b3bcddee3169f237c69"
+    },
+    {
+      "name": "shuffle_badge",
+      "path": "assets/resources/Picture/pet_rescue/panels/shuffle_badge.png",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "visiblePixels": 2780,
+      "nearOpaquePixels": 2349,
+      "bytes": 7219,
+      "sha256": "1912c5a7e03680f08319d952d999ad2afe67b9bfc656644c4b7ca0b76dacf2f2"
+    },
+    {
+      "name": "progress_badge",
+      "path": "assets/resources/Picture/pet_rescue/panels/progress_badge.png",
+      "width": 144,
+      "height": 64,
+      "alpha": true,
+      "visiblePixels": 4802,
+      "nearOpaquePixels": 4386,
+      "bytes": 5939,
+      "sha256": "03304a59da29ae4003249568830f3421253c7fa30dca900560314f6d69c3892f"
+    }
+  ]
+}

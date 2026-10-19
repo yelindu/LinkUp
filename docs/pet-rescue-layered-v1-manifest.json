@@ -1,0 +1,386 @@
+{
+  "date": "2026-10-19",
+  "tool": "Built-in image_gen",
+  "frameSize": 256,
+  "drawOrder": [
+    "garden_back",
+    "cat animation",
+    "closed or open gate"
+  ],
+  "background": [
+    {
+      "name": "garden_back",
+      "width": 256,
+      "height": 256,
+      "bytes": 65010,
+      "sha256": "f2e1f6d43b7c99ea4172688109a3055939deae544bd65192abda796b9ae760db",
+      "visiblePixels": 18294,
+      "greenPixels": 15168,
+      "path": "assets/resources/Picture/pet_rescue/environment/garden_back.png"
+    },
+    {
+      "name": "gate_closed_front",
+      "width": 256,
+      "height": 256,
+      "bytes": 35025,
+      "sha256": "057a10ddde86e8ad8b6392a2b5dbc4b0e0f8247dc6c21bce1b1002a0a37aabc0",
+      "visiblePixels": 14234,
+      "greenPixels": 0,
+      "path": "assets/resources/Picture/pet_rescue/environment/gate_closed_front.png"
+    },
+    {
+      "name": "gate_open_front",
+      "width": 256,
+      "height": 256,
+      "bytes": 24590,
+      "sha256": "f2573cc79b95be829499fb9175960b919dfdb82e0eb44ad99722a60d307dfbb3",
+      "visiblePixels": 8083,
+      "greenPixels": 0,
+      "path": "assets/resources/Picture/pet_rescue/environment/gate_open_front.png"
+    }
+  ],
+  "animations": [
+    {
+      "name": "waiting_v2",
+      "frameSize": 256,
+      "frameCount": 16,
+      "totalBytes": 1208432,
+      "durationMs": 2300,
+      "loop": true,
+      "lastFrameMatchesFirst": true,
+      "frames": [
+        {
+          "filename": "waiting_00.png",
+          "startMs": 0,
+          "durationMs": 600,
+          "bytes": 75593,
+          "sha256": "3ed5b820935c3af0c9ca8b7cf5362cb917535337965c3859a3faf4508523fb87",
+          "path": "assets/resources/Picture/pet_rescue/animations/waiting_v2/waiting_00.png",
+          "visiblePixels": 26166,
+          "greenPixels": 0
+        },
+        {
+          "filename": "waiting_01.png",
+          "startMs": 600,
+          "durationMs": 100,
+          "bytes": 75532,
+          "sha256": "3090db620e4ae00377168d49c3df149f8a7590b34e037cd8c45f95df17df8e10",
+          "path": "assets/resources/Picture/pet_rescue/animations/waiting_v2/waiting_01.png",
+          "visiblePixels": 26090,
+          "greenPixels": 0
+        },
+        {
+          "filename": "waiting_02.png",
+          "startMs": 700,
+          "durationMs": 100,
+          "bytes": 75453,
+          "sha256": "ea9604896020d335eff7465519073c88ce3605110a56825dc8dcf8cdd492e292",
+          "path": "assets/resources/Picture/pet_rescue/animations/waiting_v2/waiting_02.png",
+          "visiblePixels": 26177,
+          "greenPixels": 0
+        },
+        {
+          "filename": "waiting_03.png",
+          "startMs": 800,
+          "durationMs": 100,
+          "bytes": 75196,
+          "sha256": "4612dd63f2b84c179c4baf34ad3c75fdb9efc2bde03493a2884f99dd5e1a3aa5",
+          "path": "assets/resources/Picture/pet_rescue/animations/waiting_v2/waiting_03.png",
+          "visiblePixels": 26102,
+          "greenPixels": 0
+        },
+        {
+          "filename": "waiting_04.png",
+          "startMs": 900,
+          "durationMs": 100,
+          "bytes": 75838,
+          "sha256": "d0c8395b99719e21612d7a4127f92b911a63c397dcebb653b1e7342e71769b81",
+          "path": "assets/resources/Picture/pet_rescue/animations/waiting_v2/waiting_04.png",
+          "visiblePixels": 26402,
+          "greenPixels": 0
+        },
+        {
+          "filename": "waiting_05.png",
+          "startMs": 1000,
+          "durationMs": 100,
+          "bytes": 75829,
+          "sha256": "a92309ccc9ef98488a96b012b02fae597c3410d3118312a753dbd403271b1459",
+          "path": "assets/resources/Picture/pet_rescue/animations/waiting_v2/waiting_05.png",
+          "visiblePixels": 26300,
+          "greenPixels": 0
+        },
+        {
+          "filename": "waiting_06.png",
+          "startMs": 1100,
+          "durationMs": 100,
+          "bytes": 75128,
+          "sha256": "931154ca551b49ed8e1a8d11312522006b99a4849a692a9014833d1eab333788",
+          "path": "assets/resources/Picture/pet_rescue/animations/waiting_v2/waiting_06.png",
+          "visiblePixels": 26374,
+          "greenPixels": 0
+        },
+        {
+          "filename": "waiting_07.png",
+          "startMs": 1200,
+          "durationMs": 100,
+          "bytes": 74086,
+          "sha256": "e15afb8fd71894ff06d90de6d4544c2525c274e7337deb3179783c95428b3cc1",
+          "path": "assets/resources/Picture/pet_rescue/animations/waiting_v2/waiting_07.png",
+          "visiblePixels": 26270,
+          "greenPixels": 0
+        },
+        {
+          "filename": "waiting_08.png",
+          "startMs": 1300,
+          "durationMs": 100,
+          "bytes": 74400,
+          "sha256": "f20032d17fc859b3ecb25fb73a5a62f7594b661e2c8431b29d9685d97c453105",
+          "path": "assets/resources/Picture/pet_rescue/animations/waiting_v2/waiting_08.png",
+          "visiblePixels": 26351,
+          "greenPixels": 0
+        },
+        {
+          "filename": "waiting_09.png",
+          "startMs": 1400,
+          "durationMs": 100,
+          "bytes": 75412,
+          "sha256": "f32fea834eb5b536a6901458fc85a5b1d88774378e5e384bcd44364ff35aba81",
+          "path": "assets/resources/Picture/pet_rescue/animations/waiting_v2/waiting_09.png",
+          "visiblePixels": 26317,
+          "greenPixels": 0
+        },
+        {
+          "filename": "waiting_10.png",
+          "startMs": 1500,
+          "durationMs": 100,
+          "bytes": 76166,
+          "sha256": "eab5fcffd1f4ded928e65997788fafc84f800f27b1fdb27a383decc1b209f43b",
+          "path": "assets/resources/Picture/pet_rescue/animations/waiting_v2/waiting_10.png",
+          "visiblePixels": 26329,
+          "greenPixels": 0
+        },
+        {
+          "filename": "waiting_11.png",
+          "startMs": 1600,
+          "durationMs": 100,
+          "bytes": 76209,
+          "sha256": "5c3df538c88457e21205d51ebce9d5bcae2518ac95ce658fa08b7ca2ad32d19a",
+          "path": "assets/resources/Picture/pet_rescue/animations/waiting_v2/waiting_11.png",
+          "visiblePixels": 26260,
+          "greenPixels": 0
+        },
+        {
+          "filename": "waiting_12.png",
+          "startMs": 1700,
+          "durationMs": 100,
+          "bytes": 75956,
+          "sha256": "ade8f50c66d69f0f0d59a9d57699daa76981c2502e5506ce1e3b7e8b9fc47393",
+          "path": "assets/resources/Picture/pet_rescue/animations/waiting_v2/waiting_12.png",
+          "visiblePixels": 26290,
+          "greenPixels": 0
+        },
+        {
+          "filename": "waiting_13.png",
+          "startMs": 1800,
+          "durationMs": 100,
+          "bytes": 76154,
+          "sha256": "b9844f8cb5934a84e0b150f81003818587de9c85cfe1df9ab6d26af312b0358b",
+          "path": "assets/resources/Picture/pet_rescue/animations/waiting_v2/waiting_13.png",
+          "visiblePixels": 26131,
+          "greenPixels": 0
+        },
+        {
+          "filename": "waiting_14.png",
+          "startMs": 1900,
+          "durationMs": 100,
+          "bytes": 75887,
+          "sha256": "119600a61e6e1aebb27106430a87093ce71944c334ff525ab0bb7b612ec284fb",
+          "path": "assets/resources/Picture/pet_rescue/animations/waiting_v2/waiting_14.png",
+          "visiblePixels": 26282,
+          "greenPixels": 0
+        },
+        {
+          "filename": "waiting_15.png",
+          "startMs": 2000,
+          "durationMs": 300,
+          "bytes": 75593,
+          "sha256": "3ed5b820935c3af0c9ca8b7cf5362cb917535337965c3859a3faf4508523fb87",
+          "path": "assets/resources/Picture/pet_rescue/animations/waiting_v2/waiting_15.png",
+          "visiblePixels": 26166,
+          "greenPixels": 0
+        }
+      ]
+    },
+    {
+      "name": "rescued_v2",
+      "frameSize": 256,
+      "frameCount": 16,
+      "totalBytes": 1496858,
+      "durationMs": 1600,
+      "loop": true,
+      "lastFrameMatchesFirst": true,
+      "frames": [
+        {
+          "filename": "rescued_00.png",
+          "startMs": 0,
+          "durationMs": 100,
+          "bytes": 91999,
+          "sha256": "52727e2f85eb21151f51f3c3224ebcb53bd82a2e07388a2cf544b6638263e65b",
+          "path": "assets/resources/Picture/pet_rescue/animations/rescued_v2/rescued_00.png",
+          "visiblePixels": 29853,
+          "greenPixels": 0
+        },
+        {
+          "filename": "rescued_01.png",
+          "startMs": 100,
+          "durationMs": 100,
+          "bytes": 93621,
+          "sha256": "e888e2c2783b3d1cada43451514bcbfbaca541cd3237580e3aad95130d7b48c7",
+          "path": "assets/resources/Picture/pet_rescue/animations/rescued_v2/rescued_01.png",
+          "visiblePixels": 30408,
+          "greenPixels": 0
+        },
+        {
+          "filename": "rescued_02.png",
+          "startMs": 200,
+          "durationMs": 100,
+          "bytes": 94407,
+          "sha256": "57359e1fc3f03bf52d30e16cbc4b7074299c7821602f27cabc42798f1b1497aa",
+          "path": "assets/resources/Picture/pet_rescue/animations/rescued_v2/rescued_02.png",
+          "visiblePixels": 30906,
+          "greenPixels": 0
+        },
+        {
+          "filename": "rescued_03.png",
+          "startMs": 300,
+          "durationMs": 100,
+          "bytes": 93915,
+          "sha256": "610d872854613223ddc69a31f0eb7bbf3597b2e6afa361710357161912d72283",
+          "path": "assets/resources/Picture/pet_rescue/animations/rescued_v2/rescued_03.png",
+          "visiblePixels": 30824,
+          "greenPixels": 0
+        },
+        {
+          "filename": "rescued_04.png",
+          "startMs": 400,
+          "durationMs": 100,
+          "bytes": 92726,
+          "sha256": "90f6831e691bee219e4a014908a828575da6b51289eb9c0cb5b86a3479ef9c17",
+          "path": "assets/resources/Picture/pet_rescue/animations/rescued_v2/rescued_04.png",
+          "visiblePixels": 30820,
+          "greenPixels": 0
+        },
+        {
+          "filename": "rescued_05.png",
+          "startMs": 500,
+          "durationMs": 100,
+          "bytes": 95008,
+          "sha256": "774c411158fa62f1d784f3ef175f00bf6f635c17f55347ca9beddb2ca4aa13cd",
+          "path": "assets/resources/Picture/pet_rescue/animations/rescued_v2/rescued_05.png",
+          "visiblePixels": 31042,
+          "greenPixels": 0
+        },
+        {
+          "filename": "rescued_06.png",
+          "startMs": 600,
+          "durationMs": 100,
+          "bytes": 94515,
+          "sha256": "0ceb8477f42a9a2d4462156874770b1fdc42de9aa29ea38f39ad9faa8bde493c",
+          "path": "assets/resources/Picture/pet_rescue/animations/rescued_v2/rescued_06.png",
+          "visiblePixels": 31170,
+          "greenPixels": 0
+        },
+        {
+          "filename": "rescued_07.png",
+          "startMs": 700,
+          "durationMs": 100,
+          "bytes": 93232,
+          "sha256": "c8066dad7fc5afc27b6d352e67ee31ad17b9c61ce1d4040dd29332bb5e57bb14",
+          "path": "assets/resources/Picture/pet_rescue/animations/rescued_v2/rescued_07.png",
+          "visiblePixels": 30549,
+          "greenPixels": 0
+        },
+        {
+          "filename": "rescued_08.png",
+          "startMs": 800,
+          "durationMs": 100,
+          "bytes": 94044,
+          "sha256": "2340b31435e40b32ab58adc753df0a4d3eb97b355069c0d1d2d7706c1b1b3b69",
+          "path": "assets/resources/Picture/pet_rescue/animations/rescued_v2/rescued_08.png",
+          "visiblePixels": 30771,
+          "greenPixels": 0
+        },
+        {
+          "filename": "rescued_09.png",
+          "startMs": 900,
+          "durationMs": 100,
+          "bytes": 94702,
+          "sha256": "409e9447b846b85a3ecce096e9e33f659c336114003db45fc5fd8c31ea498d9b",
+          "path": "assets/resources/Picture/pet_rescue/animations/rescued_v2/rescued_09.png",
+          "visiblePixels": 30727,
+          "greenPixels": 0
+        },
+        {
+          "filename": "rescued_10.png",
+          "startMs": 1000,
+          "durationMs": 100,
+          "bytes": 94018,
+          "sha256": "64333a32fcfbeee3166752ba5301c73ec156be1121ec29314dc5959d3b174598",
+          "path": "assets/resources/Picture/pet_rescue/animations/rescued_v2/rescued_10.png",
+          "visiblePixels": 30645,
+          "greenPixels": 0
+        },
+        {
+          "filename": "rescued_11.png",
+          "startMs": 1100,
+          "durationMs": 100,
+          "bytes": 92543,
+          "sha256": "1900f157c2f897fffe4304cfdb566c68a671a863bf75b18b4c01729c85a65459",
+          "path": "assets/resources/Picture/pet_rescue/animations/rescued_v2/rescued_11.png",
+          "visiblePixels": 30187,
+          "greenPixels": 0
+        },
+        {
+          "filename": "rescued_12.png",
+          "startMs": 1200,
+          "durationMs": 100,
+          "bytes": 93614,
+          "sha256": "0d65e9ceaa338d8be70da648bf004435cdfe65976a2fe60914a1d08f558c278e",
+          "path": "assets/resources/Picture/pet_rescue/animations/rescued_v2/rescued_12.png",
+          "visiblePixels": 30673,
+          "greenPixels": 0
+        },
+        {
+          "filename": "rescued_13.png",
+          "startMs": 1300,
+          "durationMs": 100,
+          "bytes": 93065,
+          "sha256": "3c74346bcab0e9c4bf77e60905d060294752ad463f5f532da20ad1c8f168eb43",
+          "path": "assets/resources/Picture/pet_rescue/animations/rescued_v2/rescued_13.png",
+          "visiblePixels": 30449,
+          "greenPixels": 0
+        },
+        {
+          "filename": "rescued_14.png",
+          "startMs": 1400,
+          "durationMs": 100,
+          "bytes": 93450,
+          "sha256": "3936d8277bf574e76acddb4fce10bef1768e5a84fa7c282081847ff796e569c9",
+          "path": "assets/resources/Picture/pet_rescue/animations/rescued_v2/rescued_14.png",
+          "visiblePixels": 30540,
+          "greenPixels": 0
+        },
+        {
+          "filename": "rescued_15.png",
+          "startMs": 1500,
+          "durationMs": 100,
+          "bytes": 91999,
+          "sha256": "52727e2f85eb21151f51f3c3224ebcb53bd82a2e07388a2cf544b6638263e65b",
+          "path": "assets/resources/Picture/pet_rescue/animations/rescued_v2/rescued_15.png",
+          "visiblePixels": 29853,
+          "greenPixels": 0
+        }
+      ]
+    }
+  ]
+}

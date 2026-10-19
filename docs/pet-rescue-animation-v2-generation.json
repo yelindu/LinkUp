@@ -1,0 +1,60 @@
+{
+  "date": "2026-10-19",
+  "tool": "Built-in image_gen",
+  "frameSize": 256,
+  "frameCount": 16,
+  "grid": {
+    "columns": 4,
+    "rows": 4
+  },
+  "animations": [
+    {
+      "name": "waiting_v2",
+      "prefix": "waiting",
+      "prompt": "Use case: precise-object-edit. Create a denser production-animation SPRITE SHEET of the exact supplied waiting kitten. Exactly SIXTEEN consecutive animation frames in a perfectly regular FOUR COLUMNS by FOUR ROWS square sheet, no gutters or dividing lines. Desired 2048x2048 canvas, sixteen square512x512 cells. Read each row left-to-right then next row. Genuine transparent alpha everywhere outside the sprite; no painted checkerboard. Same orange-white chibi cat, brown eyes, pink ears, white chest and paws, closed cream wooden gate with one closed GOLD padlock, same little green leaves and daisies.\nPreserve exact character design and consistent scale. Entire illustration inside every cell with 7 percent safety margin. All sixteen cells share identical ground baseline and composition. Gate, lock, flowers, foliage must remain rigid and registered; do not redraw into different designs or move them.\nAnimate one subtle inhale-exhale and ONE blink through genuinely different intermediate poses, not duplicate frame padding. Cat's head gently rises only2 percent of height and settles; both paws keep resting on gate; gentle ears follow by1 percent. Frame timeline:\n0 neutral open eyes, 1 tiny inhale, 2 slightly higher head open eyes, 3 peak inhale open eyes, 4 eyelids start lowering about20%, 5 eyelids40% lowered, 6 eyelids70% lowered, 7 eyes fully closed in peaceful curved eyelids, 8 eyes fully closed with peak gentle cheek smile, 9 eyelids reopening about30%, 10 eyelids reopening60%, 11 eyes fully open, 12 slight exhale settling, 13 almost resting, 14 resting with tiny head settle, 15 exact same pose as0 to close loop.\nTransitions should be tiny progressive changes, not sixteen unrelated drawings. Keep facial markings, whiskers, gate details and foliage identical. Crisp cartoon outlines matching reference, no exaggerated bounce, camera jitter, changing zoom, extra limbs, new objects, text, numbers, labels, panel backgrounds, motion blur or clipped ears/leaves. This is ONE 4x4 sprite sheet containing16 frames, not8frames and not a single large illustration.",
+      "delays": [
+        600,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        300
+      ],
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a151d3-def5-77c0-9b92-163ea565fe60\\exec-e1dd2b35-7d4d-42ac-a557-d0738b19e1df.png"
+    },
+    {
+      "name": "rescued_v2",
+      "prefix": "rescued",
+      "prompt": "Use case: precise-object-edit. Make ONE denser animation SPRITE SHEET for the exact supplied rescued kitten game sprite. Exactly SIXTEEN consecutive frames in a precisely regular FOUR COLUMNS by FOUR ROWS square grid, desired2048x2048 with square512x512 cells. Read rows left-to-right from top to bottom. No gutters or grid borders. Genuine transparent alpha, no painted checkerboard, no background. Entire subject centered in each cell with7 percent empty margin, constant scale and fixed ground baseline.\nPreserve orange-white kitten facial stripes and white tummy, large warm brown eyes, pink ears/pawpads, open cream wooden gates, one open GOLD padlock on left gate, green leaves and tiny daisies. The same single character and scenery in ALL16cells, no redesign.\nAnimate a smooth small happy TWO-PAW wave and gentle tail sway. Feet stay planted, body bob no more than2 percent height. Progressive timeline: 0 original lifted-paw pose; 1 paws a little higher; 2 paws halfway raised; 3 paws near highest; 4 paws highest, eyes beginning happy squint; 5 highest paws, happy closed-eye smile; 6 paws begin easing down; 7 eyes reopen halfway; 8 eyes fully open, paws medium height; 9 paws gently lower; 10 lowest paws still raised above waist; 11 paws start rising again, tiny head tilt right; 12 paws halfway raised; 13 paws near original height with head recovering; 14 nearly identical to original; 15 EXACT SAME original pose as0 for loop.\nUse genuinely new intermediate poses, not repeated frame padding. Keep ALL background scenery absolutely fixed across cells: gate angles, open padlock, flowers and leaves are rigid. Only cat expression, paws, head and tail move. Do not close gate/lock. Keep two arms/two legs, no duplicated limbs. Clean consistent rounded cartoon outline and shading. No variable zoom, sprite drift, pose jumps, exaggerated jumping, new objects, stars, text, labels, numbers, motion blur or clipped ears/leaves/tail. ONE4x4 sheet containing16distinct sequential frames, never8frames.",
+      "delays": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a151d3-def5-77c0-9b92-163ea565fe60\\exec-3948a285-4dbd-44c4-b758-3c3f2de47b81.png"
+    }
+  ]
+}

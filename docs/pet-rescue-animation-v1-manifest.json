@@ -1,0 +1,157 @@
+{
+  "date": "2026-10-19",
+  "status": "AI animation draft; minor frame-to-frame redraw differences remain; not tested in Creator",
+  "totalFrameBytes": 1769410,
+  "animations": [
+    {
+      "name": "waiting",
+      "frameSize": 256,
+      "frameCount": 8,
+      "totalBytes": 934570,
+      "durationMs": 2300,
+      "loop": true,
+      "lastFrameMatchesFirst": true,
+      "frames": [
+        {
+          "filename": "waiting_00.png",
+          "startMs": 0,
+          "durationMs": 900,
+          "bytes": 116663,
+          "sha256": "58f099ae35e36d73b57c510cab7cf1bb5c8a4fd89604a9ae1fcef85f2e1d88e4",
+          "path": "assets/resources/Picture/pet_rescue/animations/waiting/waiting_00.png"
+        },
+        {
+          "filename": "waiting_01.png",
+          "startMs": 900,
+          "durationMs": 160,
+          "bytes": 117782,
+          "sha256": "9bd486ed7be3555a32032fa5af311783c9197a0d1b8fbc9d119816dc2759f54f",
+          "path": "assets/resources/Picture/pet_rescue/animations/waiting/waiting_01.png"
+        },
+        {
+          "filename": "waiting_02.png",
+          "startMs": 1060,
+          "durationMs": 100,
+          "bytes": 116823,
+          "sha256": "ff733389bfbeff23d7a5b0534375577ac38e09f53d73cd7cd79b40b9107ecfd2",
+          "path": "assets/resources/Picture/pet_rescue/animations/waiting/waiting_02.png"
+        },
+        {
+          "filename": "waiting_03.png",
+          "startMs": 1160,
+          "durationMs": 140,
+          "bytes": 115731,
+          "sha256": "6f3f72301b9e376eaf588c6d20cc640cbdcb60c3e8628488ceb6b952afe32ffb",
+          "path": "assets/resources/Picture/pet_rescue/animations/waiting/waiting_03.png"
+        },
+        {
+          "filename": "waiting_04.png",
+          "startMs": 1300,
+          "durationMs": 100,
+          "bytes": 116464,
+          "sha256": "2918667857ad08844728bd146579f2502bd9e04d14cb0db4aca655498b490d41",
+          "path": "assets/resources/Picture/pet_rescue/animations/waiting/waiting_04.png"
+        },
+        {
+          "filename": "waiting_05.png",
+          "startMs": 1400,
+          "durationMs": 180,
+          "bytes": 117437,
+          "sha256": "97a703d000a85a643dc650d1c85975189b02ee2378b7618ec4e8b7ac738c7f23",
+          "path": "assets/resources/Picture/pet_rescue/animations/waiting/waiting_05.png"
+        },
+        {
+          "filename": "waiting_06.png",
+          "startMs": 1580,
+          "durationMs": 320,
+          "bytes": 117007,
+          "sha256": "b9d2b29bcfacccc5ed36dd8f7efcccb63c309f637d0076b7f0e4fb65e7964cb3",
+          "path": "assets/resources/Picture/pet_rescue/animations/waiting/waiting_06.png"
+        },
+        {
+          "filename": "waiting_07.png",
+          "startMs": 1900,
+          "durationMs": 400,
+          "bytes": 116663,
+          "sha256": "58f099ae35e36d73b57c510cab7cf1bb5c8a4fd89604a9ae1fcef85f2e1d88e4",
+          "path": "assets/resources/Picture/pet_rescue/animations/waiting/waiting_07.png"
+        }
+      ]
+    },
+    {
+      "name": "rescued",
+      "frameSize": 256,
+      "frameCount": 8,
+      "totalBytes": 834840,
+      "durationMs": 1320,
+      "loop": true,
+      "lastFrameMatchesFirst": true,
+      "frames": [
+        {
+          "filename": "rescued_00.png",
+          "startMs": 0,
+          "durationMs": 180,
+          "bytes": 104264,
+          "sha256": "4d311e6926db78d77b34b19ddf8e37ee2c4621dac3280cc01f0baca32e349512",
+          "path": "assets/resources/Picture/pet_rescue/animations/rescued/rescued_00.png"
+        },
+        {
+          "filename": "rescued_01.png",
+          "startMs": 180,
+          "durationMs": 140,
+          "bytes": 104762,
+          "sha256": "3ebfa828766ccf0ec1ee22798c7471b35e44a1a5863c7173c7a1472cee96da07",
+          "path": "assets/resources/Picture/pet_rescue/animations/rescued/rescued_01.png"
+        },
+        {
+          "filename": "rescued_02.png",
+          "startMs": 320,
+          "durationMs": 220,
+          "bytes": 104334,
+          "sha256": "7399295b06a887e1ad18e74d7e31c547a6075a356db418344526386303527df1",
+          "path": "assets/resources/Picture/pet_rescue/animations/rescued/rescued_02.png"
+        },
+        {
+          "filename": "rescued_03.png",
+          "startMs": 540,
+          "durationMs": 140,
+          "bytes": 104090,
+          "sha256": "a6c24209a6a76fe6ec2a8e692803ea9d3596e379eb1b2786882b73c81594160f",
+          "path": "assets/resources/Picture/pet_rescue/animations/rescued/rescued_03.png"
+        },
+        {
+          "filename": "rescued_04.png",
+          "startMs": 680,
+          "durationMs": 140,
+          "bytes": 103852,
+          "sha256": "fbbea188abfb498581d704aa322ba62c68fa474b96a34634ae119889295a094f",
+          "path": "assets/resources/Picture/pet_rescue/animations/rescued/rescued_04.png"
+        },
+        {
+          "filename": "rescued_05.png",
+          "startMs": 820,
+          "durationMs": 180,
+          "bytes": 104805,
+          "sha256": "4d89e10aec4090583dff84c43153972e76bcf0ce18871a7a127f97abe391c98b",
+          "path": "assets/resources/Picture/pet_rescue/animations/rescued/rescued_05.png"
+        },
+        {
+          "filename": "rescued_06.png",
+          "startMs": 1000,
+          "durationMs": 140,
+          "bytes": 104469,
+          "sha256": "5623492ce6b91a7ba2b51491fdf9a571e5d0369a25d88c5794f8bed810016501",
+          "path": "assets/resources/Picture/pet_rescue/animations/rescued/rescued_06.png"
+        },
+        {
+          "filename": "rescued_07.png",
+          "startMs": 1140,
+          "durationMs": 180,
+          "bytes": 104264,
+          "sha256": "4d311e6926db78d77b34b19ddf8e37ee2c4621dac3280cc01f0baca32e349512",
+          "path": "assets/resources/Picture/pet_rescue/animations/rescued/rescued_07.png"
+        }
+      ]
+    }
+  ]
+}

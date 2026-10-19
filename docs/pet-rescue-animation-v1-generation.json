@@ -1,0 +1,39 @@
+{
+  "date": "2026-10-19",
+  "method": "Built-in image_gen: 4x2 sheets; deterministic cell extraction and fixed canvas resize. Last frame repeats first frame.",
+  "frameSize": 256,
+  "animations": [
+    {
+      "name": "waiting",
+      "prefix": "waiting",
+      "prompt": "Use case: precise-object-edit. Asset type: production animation SPRITE SHEET, not a concept illustration. Animate the supplied complete waiting kitten game sprite. Preserve its exact orange-and-white chibi kitten identity, facial markings, warm brown eyes, cream wooden closed gate with GOLD CLOSED PADLOCK, leaves and white daisies, colored outlines and shading.\nDeliver exactly EIGHT animation frames in ONE perfectly regular FOUR COLUMNS by TWO ROWS contact sheet on GENUINE TRANSPARENT ALPHA. Square cells, identical cell width and height, NO gaps/gutters between cells. Desired canvas 2048x1024, each logical cell 512x512. Entire subject centered in each cell with 7 percent transparent safety margin, same scale and same fixed ground baseline. Read order: top row left-to-right frames 0,1,2,3; bottom row left-to-right frames 4,5,6,7.\nAnimation: very subtle breathing and ONE gentle blink. Frame 0 eyes fully open, resting pose. Frame 1 eyes open, tiny head/chest inhale. Frame 2 eyes half closed. Frame 3 both eyes gently fully closed, peaceful curved eyelids. Frame 4 eyes half open. Frame 5 eyes fully open and slight exhale. Frame 6 resting pose. Frame 7 EXACT SAME resting pose and open eyes as frame 0 for seamless loop. Body and head motion extremely small, around 1-2 percent of height. Do not move paws off gate.\nCRITICAL registration: gate, padlock, foliage, daisies and bottom baseline stay EXACTLY stationary across all eight cells; only kitten eyes and extremely subtle head/chest breathing change. No whole-sprite camera movement, no variable zoom, no cropped ears/leaves, no extra limbs or new ornaments. Keep eight distinct equal square frames clearly separated only by empty alpha. No divider lines, no panel backgrounds, no text, frame numbers, labels, shadows on a backdrop or painted checkerboard. All eight frames depict the same closed-gate waiting state; never open gate or free kitten in this sheet.",
+      "delays": [
+        900,
+        160,
+        100,
+        140,
+        100,
+        180,
+        320,
+        400
+      ],
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a151d3-def5-77c0-9b92-163ea565fe60\\exec-430638c7-b11a-46c3-876f-f8f46283b242.png"
+    },
+    {
+      "name": "rescued",
+      "prefix": "rescued",
+      "prompt": "Use case: precise-object-edit. Asset type: production animation SPRITE SHEET. Animate the supplied rescued kitten sprite. Exact same orange-white chibi cat, facial markings, large warm brown eyes, white tummy, pink paw pads, open cream wooden garden gates, one open GOLD padlock on left gate, green leaves and tiny daisies.\nDeliver exactly EIGHT sequential animation frames in ONE precisely regular FOUR COLUMNS by TWO ROWS sheet. Genuine transparent alpha, no opaque backdrop. Desired canvas 2048x1024, each cell512x512; square cells, no gutters/gaps. Every complete subject fits entirely inside its own cell with at least 7 percent transparent margin, same camera, same scale and fixed foot/ground baseline. Read top row left to right frames0-3, then bottom row frames4-7.\nAction: tiny happy two-paw waving celebration while standing in the OPEN gate. Frame0 original pose with paws lifted. Frame1 paws slightly higher. Frame2 paws highest, happy closed-eye smile. Frame3 eyes open and paws returning a little. Frame4 paws slightly lowered but still visibly raised. Frame5 paws lift again and head gently tilts right. Frame6 return towards resting pose. Frame7 EXACT SAME pose and open eyes as frame0 for seamless loop. Movement small and cute: paws up/down only about5 percent sprite height; feet remain planted, body bob around1 percent. Preserve natural two-front-paw anatomy. Tail sways only slightly.\nCRITICAL: gates, open lock, foliage and daisies MUST stay pixel-registered, completely motionless in ALL frames; only kitten limbs/expression/head/tail animate. Never close gate, change lock state or add new objects. No camera jitter, different size cat, variable zoom, motion blur, cropped ears/leaves/tail, text, numbers, labels, dividing lines or painted checkerboard. Not a collection of different poses: one coherent registered looping animation of the exact same sprite and set.",
+      "delays": [
+        180,
+        140,
+        220,
+        140,
+        140,
+        180,
+        140,
+        180
+      ],
+      "source": "C:\\Users\\Administrator\\.codex\\generated_images\\01a151d3-def5-77c0-9b92-163ea565fe60\\exec-e8c09d93-c4db-46e3-a978-9be410030b33.png"
+    }
+  ]
+}
