@@ -6,7 +6,7 @@ const { test } = require('node:test');
 // Use Creator's installed compiler; no extra project dependency is required.
 const ts = require('C:/ProgramData/cocos/editors/Creator/3.8.7/resources/app.asar.unpacked/node_modules/typescript/lib/typescript.js');
 
-function fixture({ emptyBoard = false, failAssets = false, failAudio = false, deferAudio = false, withResultPanel = true, customResultNames = false, withPetHUD = true, withCheckTemplate = true, withOpenGate = true, legacyProgress = false, random = Math.random } = {}) {
+function fixture({ emptyBoard = false, failAssets = false, failAudio = false, deferAudio = false, withButtons = false, withResultPanel = true, resultOnCanvas = false, customResultNames = false, withPetHUD = true, withCheckTemplate = true, withOpenGate = true, legacyProgress = false, random = Math.random } = {}) {
     class Vec3 {
         constructor(x=0,y=0,z=0){Object.assign(this,{x,y,z});}
         clone(){return new Vec3(this.x,this.y,this.z);}
@@ -40,7 +40,7 @@ function fixture({ emptyBoard = false, failAssets = false, failAudio = false, de
         convertToWorldSpaceAR(p){const r=p.clone();for(let n=this.node;n;n=n.parent){r.x+=n.position.x;r.y+=n.position.y;}return r;}
         convertToNodeSpaceAR(p){const r=p.clone();for(let n=this.node;n;n=n.parent){r.x-=n.position.x;r.y-=n.position.y;}return r;}
     }
-    class Sprite extends Component {}
+    class Sprite extends Component {constructor(){super();this.color=new Color(255,255,255,255);}}
     Sprite.SizeMode={CUSTOM:0};Sprite.Type={FILLED:3};Sprite.FillType={HORIZONTAL:0};
     class SpriteFrame {constructor(name){this.name=name;}}
     const audioSources=[],audioPlays=[],audioWarnings=[],pendingAudioLoads=[];
@@ -53,12 +53,14 @@ function fixture({ emptyBoard = false, failAssets = false, failAudio = false, de
     const input=new Node('Input');
     const Input={EventType:{TOUCH_END:'input-touch-end',MOUSE_UP:'input-mouse-up'}};
     class ProgressBar extends Component {constructor(){super();this.progress=1;}}
-    class Animation extends Component {constructor(){super();this.played=[];}play(name){this.played.push(name);}}
+    class Animation extends Component {constructor(){super();this.played=[];this.stopCount=0;}play(name){this.played.push(name);}stop(){this.stopCount++;}}
     class Label extends Component {constructor(){super();this.string='';}}
     Label.HorizontalAlign={CENTER:1};Label.VerticalAlign={CENTER:1};
     class Graphics extends Component {clear(){}rect(){}roundRect(){}fill(){}moveTo(){}lineTo(){}stroke(){}}
     class BlockInputEvents extends Component {}
-    class Color {constructor(r,g,b,a){Object.assign(this,{r,g,b,a});}}
+    class Button extends Component {constructor(){super();this.interactable=true;}}
+    Button.EventType={CLICK:'click'};
+    class Color {constructor(r,g,b,a){Object.assign(this,{r,g,b,a});}clone(){return new Color(this.r,this.g,this.b,this.a);}}
     class Layout extends Component {
         updateLayout(){this.node.children.forEach((n,i)=>n.setPosition(-260+(i%6)*104,260-Math.floor(i/6)*104,0));}
     }
@@ -74,7 +76,7 @@ function fixture({ emptyBoard = false, failAssets = false, failAudio = false, de
     const tweenCalls=[],stoppedTweenTargets=[];
     const cocos={
         _decorator:{ccclass:()=>Type=>Type,property:()=>()=>{}},
-        Component,Node,Vec3,UITransform,Sprite,SpriteFrame,AudioClip,AudioSource,input,Input,ProgressBar,Animation,Label,Graphics,BlockInputEvents,Color,Layout,Prefab,
+        Component,Node,Vec3,UITransform,Sprite,SpriteFrame,AudioClip,AudioSource,input,Input,ProgressBar,Animation,Label,Graphics,BlockInputEvents,Button,Color,Layout,Prefab,
         Layers:{Enum:{UI_2D:33554432}},instantiate:asset=>{
             if(asset instanceof Prefab)return asset.create();
             const clone=new Node(asset.name);clone.position=asset.position.clone();clone.scale=asset.scale.clone();clone.active=asset.active;
@@ -100,7 +102,8 @@ function fixture({ emptyBoard = false, failAssets = false, failAudio = false, de
         vm.runInNewContext(compiled,{module,exports:module.exports,require:request=>request==='cc'?cocos:load(request.replace('./','')),console:{error(){},warn(...args){audioWarnings.push(args);}},Map,Math:Object.assign(Object.create(Math),{random}),Number,Promise,Error});
         return module.exports;
     }
-    const root=createNode('GameRoot',null,720,1280);
+    const canvas=createNode('Canvas',null,720,1280);
+    const root=createNode('GameRoot',canvas,720,1280);
     const hud=createNode('HUD',root);
     const timer=createNode('TimerLabel',hud).addComponent(Label);
     const pairs=createNode('PairsLabel',hud).addComponent(Label);
@@ -108,6 +111,10 @@ function fixture({ emptyBoard = false, failAssets = false, failAudio = false, de
     const track=createNode(legacyProgress?'ProgressTrack':'progress_track',hud);
     const timeBar=legacyProgress?null:track.addComponent(ProgressBar);
     const timeFill=createNode(legacyProgress?'ProgressFill':'progress_fill',legacyProgress?track:hud).addComponent(Sprite);
+    timeFill.spriteFrame=new SpriteFrame('progress_fill');
+    const timeRedFill=createNode('progress_fill_red',hud).addComponent(Sprite);
+    timeRedFill.spriteFrame=new SpriteFrame('progress_fill_red');
+    if(timeBar)timeBar.barSprite=timeFill;
     const board=createNode('Board',root,620,620);board.addComponent(Layout);
     if(!emptyBoard)for(let i=0;i<36;i++)board.addChild(makeTile());
     let targetBoard=null,targetLabel=null,petAnimation=null,closedGate=null,openGate=null,checkTemplate=null;
@@ -126,30 +133,53 @@ function fixture({ emptyBoard = false, failAssets = false, failAudio = false, de
         if(withOpenGate){openGate=createNode('gate_open_front',pet);openGate.addComponent(Sprite).spriteFrame=new SpriteFrame('open');}
     }
     createNode('Effects',root);createNode('NiceMatch',root);
-    createNode('HintButton',root);createNode('ShuffeButton',root);
+    createNode('HintButton',root);
+    const shuffleButton=createNode('ShuffeButton',root);
+    const shuffleIcon=createNode('Icon',shuffleButton).addComponent(Sprite);
+    createNode('Label',shuffleButton).addComponent(Label).string='打乱';
+    const shuffleCount=createNode('x1',shuffleButton).addComponent(Label);
+    if(withButtons)shuffleButton.addComponent(Button);
     let resultPanel=null,resultCard=null,resultTitle=null,resultMessage=null,restartButton=null;
+    let resultMask=null,resultWinInfo=null,resultLoseInfo=null,resultWinTime=null,resultLosePairs=null,resultLoseTargets=null;
+    let resultPetAnimation=null,resultClosedGate=null,resultOpenGate=null,resultRestartLabel=null,resultButtonSprite=null;
     if(withResultPanel){
-        resultPanel=createNode(customResultNames?'MyResult':'ResulePanel',root,680,1200);
+        resultPanel=createNode(customResultNames?'MyResult':'ResulePanel',resultOnCanvas?canvas:root,680,1200);
         resultPanel.setPosition(12,24,0);
+        resultMask=createNode('Mask',resultPanel,680,1200);
         resultCard=createNode(customResultNames?'Window':'Card',resultPanel,540,310);
         resultCard.addComponent(Sprite);
         resultTitle=createNode(customResultNames?'Heading':'Title',resultCard).addComponent(Label);
         resultMessage=createNode(customResultNames?'Description':'Message',resultCard).addComponent(Label);
         restartButton=createNode(customResultNames?'Again':'RestartButton',resultCard,240,64);
+        if(withButtons)restartButton.addComponent(Button);
+        resultButtonSprite=createNode('button_hint_base',restartButton).addComponent(Sprite);
+        resultButtonSprite.spriteFrame=new SpriteFrame('green_button');
+        resultRestartLabel=createNode('Label',restartButton).addComponent(Label);
+        const infoRow=createNode('InfoRow',resultCard);
+        resultWinInfo=createNode('WinInfo',infoRow);resultWinTime=createNode('Label',resultWinInfo).addComponent(Label);
+        resultLoseInfo=createNode('LoseInfo',infoRow);
+        resultLosePairs=createNode('Label',createNode('hud_panel',resultLoseInfo)).addComponent(Label);
+        resultLoseTargets=createNode('Label',createNode('hud_panel',resultLoseInfo)).addComponent(Label);
+        const resultPet=createNode('Pet',createNode('PetHUD',createNode('PetDisplay',resultCard)));
+        resultPetAnimation=createNode('rescued_00',resultPet).addComponent(Animation);
+        resultClosedGate=createNode('gate_closed_front',resultPet);resultOpenGate=createNode('gate_open_front',resultPet);
     }
     const {GameController}=load('GameController');
     const controller=root.addComponent(GameController);
+    controller.resultLoseButtonFrame=new SpriteFrame('blue_button');
     if(customResultNames){
         controller.resultPanel=resultPanel;controller.resultTitle=resultTitle;
         controller.resultMessage=resultMessage;controller.restartButton=restartButton;
     }
     return {
-        audioSources,audioPlays,audioWarnings,pendingAudioLoads,input,Input,
+        audioSources,audioPlays,audioWarnings,pendingAudioLoads,input,Input,timeRedFill,shuffleButton,shuffleIcon,shuffleCount,Button,
+        resultMask,resultWinInfo,resultLoseInfo,resultWinTime,resultLosePairs,resultLoseTargets,resultPetAnimation,resultClosedGate,resultOpenGate,resultRestartLabel,resultButtonSprite,
         controller,root,board,targetBoard,targetSprites:targetBoard?.children.filter(node=>node.getChildByName('Fruit')).map(node=>node.getChildByName('Fruit').getComponent(Sprite))??[],targetLabel,petAnimation,closedGate,openGate,checkTemplate,timeBar,timeFill,timer,pairs,instruction,resultPanel,resultCard,resultTitle,resultMessage,restartButton,tweenCalls,stoppedTweenTargets,rules:load('LinkRules'),
         click:cell=>board.children[cell.row*6+cell.col].emit('touchend'),
         flushMatch(){const pending=controller.pending.filter(item=>item.delay===0.2);controller.pending=controller.pending.filter(item=>item.delay!==0.2);pending.forEach(item=>item.fn.call(controller));},
         clickHint(){root.getChildByName('HintButton').emit('touchend');},
-        clickShuffle(){root.getChildByName('ShuffeButton').emit('touchend');},
+        clickShuffle(){shuffleButton.emit(withButtons?'click':'touchend');},
+        clickRestart(){restartButton.emit(withButtons?'click':'touchend');},
     };
 }
 
@@ -165,6 +195,24 @@ test('an empty Board instantiates 36 tiles from the existing prefab',async()=>{
     assert.equal(f.controller.state,'playing');assert.equal(f.board.children.length,36);
 });
 
+test('the game scene preloads all six fruit frames and starts without runtime image downloads',async()=>{
+    const scene=JSON.parse(fs.readFileSync(path.join(__dirname,'../assets/scene.scene'),'utf8'));
+    const bindings=scene.find(item=>Array.isArray(item.fruitFrames)).fruitFrames;
+    const fruits=['apple','banana','grape','strawberry','watermelon','orange'];
+    const expected=fruits.map(name=>{
+        const meta=JSON.parse(fs.readFileSync(path.join(__dirname,`../assets/resources/Picture/concept_ui/fruits/fruit_${name}.png.meta`),'utf8'));
+        return Object.values(meta.subMetas).find(item=>item.importer==='sprite-frame').uuid;
+    });
+    assert.deepEqual(bindings.map(frame=>frame.__uuid__),expected,'scene dependencies must include every fruit in controller order');
+    const f=fixture({failAssets:true});
+    const frames=bindings.map(frame=>({name:frame.__uuid__}));
+    f.controller.fruitFrames=frames;
+    await f.controller.start();
+    assert.equal(f.controller.state,'playing');
+    assert.equal(f.controller.fruitFrames,frames,'reuse preloaded frames');
+    assert.equal(f.controller.board.flat().filter(Boolean).length,36);
+});
+
 test('five HUD targets refresh on restart and the first has a legal opening pair across 100 rounds',async()=>{
     let seed=42;
     const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
@@ -177,6 +225,7 @@ test('five HUD targets refresh on restart and the first has a legal opening pair
         const types=f.targetSprites.map(sprite=>f.controller.fruitFrames.indexOf(sprite.spriteFrame)+1);
         assert.equal(types.length,5);
         assert.ok(types.every(type=>type>=1&&type<=6),'every target uses a loaded fruit');
+        assert.ok(types.every(type=>types.filter(value=>value===type).length<=2),`round ${round}: a fruit may appear at most twice`);
         sequences.add(types.join(','));firstTypes.add(types[0]);
         const cells=[];
         f.controller.board.forEach((row,r)=>row.forEach((type,c)=>{if(type===types[0])cells.push({row:r,col:c});}));
@@ -186,6 +235,18 @@ test('five HUD targets refresh on restart and the first has a legal opening pair
     }
     assert.ok(sequences.size>1,'the five-target sequence must vary');
     assert.ok(firstTypes.size>1,'the first target must also vary');
+});
+
+test('target generation caps each fruit at two even when random always returns zero',async()=>{
+    const f=fixture({random:()=>0});await f.controller.start();
+    for(let round=0;round<3;round++){
+        if(round)f.controller.restart();
+        assert.equal(f.controller.state,'playing');
+        const types=Array.from(f.controller.targetTypes);
+        assert.equal(types.length,5);
+        assert.ok(types.every(type=>types.filter(value=>value===type).length<=2));
+        assert.deepEqual(f.targetSprites.map(sprite=>f.controller.fruitFrames.indexOf(sprite.spriteFrame)+1),types);
+    }
 });
 
 test('a scene without PetHUD still starts normally',async()=>{
@@ -271,6 +332,43 @@ test('the scene ProgressBar follows remaining time and freezes at the winning va
     f.controller.restart();assert.equal(f.timeBar.progress,1);
 });
 
+for(const legacyProgress of [false,true])test(`time bar flashes below ten seconds and accelerates below five (${legacyProgress?'legacy Sprite':'ProgressBar'})`,async()=>{
+    const f=fixture({legacyProgress});
+    const original=f.timeFill.spriteFrame,red=f.timeRedFill.spriteFrame;
+    const tint=f.timeFill.color.clone();
+    await f.controller.start();
+    assert.equal(f.timeRedFill.node.active,false,'hide the reference node to avoid a second bar');
+    assert.equal(f.timeFill.sizeMode,f.timeFill.constructor.SizeMode.CUSTOM,'frame changes must preserve the progress bar width');
+    const at=seconds=>{f.controller.secondsLeft=seconds;f.controller.update(0);return f.timeFill.spriteFrame;};
+    assert.deepEqual(at(10),original,'exactly ten seconds is not a warning');
+    assert.equal(at(9.95),red,'show the red image instead of tinting the green one');
+    assert.deepEqual(f.timeFill.color,tint,'keep the sprite tint unchanged');
+    assert.deepEqual(at(9.55),original,'slow flash restores the green image');
+    assert.deepEqual(at(9.15),red,'slow flash repeats after 0.8 seconds');
+    assert.deepEqual(at(5.15),red);assert.deepEqual(at(5),red,'exactly five seconds still uses the slow phase');
+    assert.deepEqual(at(4.95),red);assert.deepEqual(at(4.8),original);
+    assert.deepEqual(at(4.65),red,'fast flash repeats after 0.3 seconds');
+    const ratio=4.65/45;
+    assert.equal(legacyProgress?f.timeFill.fillRange:f.timeBar.progress,ratio,'flashing does not affect countdown progress');
+    f.controller.restart();assert.equal(f.timeFill.spriteFrame,original);
+    at(4.95);f.controller.update(5);
+    assert.equal(f.controller.state,'lost');assert.equal(f.timeFill.spriteFrame,original);
+    f.controller.restart();at(9.95);setPairs(f,[1]);
+    f.click({row:0,col:0});f.click({row:0,col:1});
+    assert.equal(f.controller.state,'resolving');assert.deepEqual(at(9.55),original,'warning continues during a match');
+    at(9.15);f.flushMatch();
+    assert.equal(f.controller.state,'won');assert.equal(f.timeFill.spriteFrame,original);
+    f.controller.update(1);assert.equal(f.timeFill.spriteFrame,original);
+});
+
+test('a missing red image leaves the normal time bar usable',async()=>{
+    const f=fixture();f.timeRedFill.spriteFrame=null;
+    const original=f.timeFill.spriteFrame;
+    await f.controller.start();f.controller.update(40.05);
+    assert.equal(f.controller.state,'playing');assert.equal(f.timeFill.spriteFrame,original);
+    assert.equal(f.timeBar.progress,f.controller.secondsLeft/45);
+});
+
 test('a legacy scene loads check images and swaps the gate frame without an open-gate node',async()=>{
     const f=fixture({withCheckTemplate:false,withOpenGate:false,legacyProgress:true});await f.controller.start();
     assert.equal(f.controller.state,'playing');assert.equal(f.targetBoard.children.length,5);
@@ -305,6 +403,64 @@ test('hint and shuffle work with the current scene names',async()=>{
     assert.equal(f.controller.board.flat().slice().sort().join(','),before);
     assert.ok(f.rules.findHint(f.controller.board));
 });
+test('the scene replay button hitbox covers its visible image',()=>{
+    const scene=JSON.parse(fs.readFileSync(path.join(__dirname,'../assets/scene.scene'),'utf8'));
+    const button=scene.find(item=>item.__type__==='cc.Node'&&item._name==='RestartButton');
+    const image=button._children.map(ref=>scene[ref.__id__]).find(node=>node._name==='button_hint_base');
+    const transform=node=>node._components.map(ref=>scene[ref.__id__]).find(component=>component.__type__==='cc.UITransform');
+    const hit=transform(button),visual=transform(image);
+    for(const [axis,size] of [['x','width'],['y','height']]){
+        const visualMin=image._lpos[axis]-visual._contentSize[size]*visual._anchorPoint[axis]*image._lscale[axis];
+        const visualMax=image._lpos[axis]+visual._contentSize[size]*(1-visual._anchorPoint[axis])*image._lscale[axis];
+        assert.ok(-hit._contentSize[size]*hit._anchorPoint[axis]<=visualMin,`${axis}: hitbox starts before the image`);
+        assert.ok(hit._contentSize[size]*(1-hit._anchorPoint[axis])>=visualMax,`${axis}: hitbox ends after the image`);
+    }
+});
+
+test('one manual shuffle disables its button and restart via the actual Button click restores it',async()=>{
+    const f=fixture({withButtons:true});await f.controller.start();
+    assert.equal(f.shuffleCount.string,'x1');assert.equal(f.shuffleButton.getComponent(f.Button).interactable,true);
+    f.controller.state='resolving';f.clickShuffle();assert.equal(f.controller.shufflesLeft,1);
+    f.controller.state='playing';f.clickShuffle();
+    assert.equal(f.controller.shufflesLeft,0);assert.equal(f.shuffleCount.string,'x0');
+    assert.equal(f.shuffleButton.getComponent(f.Button).interactable,false);assert.equal(f.shuffleIcon.grayscale,true);
+    const board=JSON.stringify(f.controller.board),sounds=f.audioPlays.length;
+    for(let i=0;i<5;i++){f.clickShuffle();f.controller.requestShuffle();}
+    assert.equal(JSON.stringify(f.controller.board),board);assert.equal(f.audioPlays.length,sounds);
+    for(const won of [false,true]){
+        f.controller.finish(won);
+        assert.equal((f.restartButton.events.get('click')??[]).length,1);
+        assert.equal((f.restartButton.events.get('touchend')??[]).length,0,'avoid a second restart on touch release');
+        f.clickRestart();
+        assert.equal(f.controller.state,'playing');assert.equal(f.resultPanel.active,false);
+        assert.equal(f.controller.shufflesLeft,1);assert.equal(f.shuffleCount.string,'x1');
+        assert.equal(f.shuffleButton.getComponent(f.Button).interactable,true);assert.equal(f.shuffleIcon.grayscale,false);
+        f.clickShuffle();assert.equal(f.controller.shufflesLeft,0);
+    }
+    f.controller.onDestroy();
+    assert.equal(f.restartButton.events.get('click').length,0);assert.equal(f.shuffleButton.events.get('click').length,0);
+});
+
+test('automatic deadlock shuffles work before and after the manual opportunity is spent',async()=>{
+    const f=fixture({withButtons:true});await f.controller.start();
+    const deadlock=()=>{
+        f.controller.board=Array.from({length:6},()=>Array(6).fill(0));
+        f.controller.board[0][0]=f.controller.board[1][1]=1;
+        f.controller.board[0][1]=f.controller.board[1][0]=2;
+        f.controller.pairsLeft=2;f.controller.renderBoard();
+        assert.equal(f.rules.findHint(f.controller.board),null);
+    };
+    deadlock();f.clickHint();
+    assert.ok(f.rules.findHint(f.controller.board));assert.equal(f.controller.shufflesLeft,1);
+    f.clickShuffle();assert.equal(f.controller.shufflesLeft,0);
+    deadlock();
+    f.controller.board[4][3]=f.controller.board[4][4]=3;
+    f.controller.pairsLeft=3;f.controller.renderBoard();f.controller.targetTypes=[6,6,5,5,4];
+    f.click({row:4,col:3});f.click({row:4,col:4});f.flushMatch();
+    assert.equal(f.controller.state,'playing');assert.ok(f.rules.findHint(f.controller.board));
+    assert.equal(f.controller.shufflesLeft,0);assert.equal(f.shuffleCount.string,'x0');
+});
+
 test('timeout prevents a pending animation callback from removing tiles',async()=>{
     const f=fixture();await f.controller.start();const hint=f.rules.findHint(f.controller.board);
     f.click(hint.a);f.click(hint.b);f.controller.update(46);f.flushMatch();
@@ -338,16 +494,63 @@ test('inspector result bindings preserve the editor-built hierarchy and layout',
     const original={x:f.resultPanel.position.x,y:f.resultPanel.position.y,panelChildren:f.resultPanel.children.length,cardChildren:f.resultCard.children.length,components:f.resultPanel.components.size};
     await f.controller.start();f.controller.update(46);
     assert.equal(f.resultPanel.active,true);
-    assert.equal(f.resultTitle.string,'TIME IS UP');assert.match(f.resultMessage.string,/18 pairs left/);
+    assert.equal(f.resultTitle.string,'时间到啦');assert.equal(f.resultMessage.string,'小猫还在等你，再试一次吧！');
     assert.deepEqual({x:f.resultPanel.position.x,y:f.resultPanel.position.y,panelChildren:f.resultPanel.children.length,cardChildren:f.resultCard.children.length,components:f.resultPanel.components.size},original);
     f.restartButton.emit('touchend');assert.equal(f.controller.state,'playing');assert.equal(f.resultPanel.active,false);
 });
 test('an unfinished result UI does not prevent playing or finishing a round',async()=>{
     const f=fixture({withResultPanel:false});await f.controller.start();
     assert.equal(f.controller.state,'playing');f.controller.update(46);
-    assert.equal(f.controller.state,'lost');assert.equal(f.instruction.string,'TIME IS UP');
+    assert.equal(f.controller.state,'lost');assert.equal(f.instruction.string,'时间到啦');
     assert.equal(f.root.getChildByName('ResultPanel'),null);
     f.controller.restart();assert.equal(f.controller.state,'playing');
+});
+
+test('timeout fills the nested loss stats, closes the gate, and restarts only once per tap',async()=>{
+    const f=fixture({resultOnCanvas:true});await f.controller.start();
+    assert.ok(f.controller.resultPanel===f.resultPanel,'find the result panel beside GameRoot on Canvas');assert.equal(f.resultPanel.active,false);
+    assert.ok(Array.from(f.resultMask.components.values()).some(component=>component.constructor.name==='BlockInputEvents'));
+    f.controller.targetsCompleted=2;f.controller.pairsLeft=4;
+    f.controller.update(46);
+    assert.equal(f.resultTitle.string,'时间到啦');assert.equal(f.resultPanel.active,true);
+    assert.equal(f.resultWinInfo.active,false);assert.equal(f.resultLoseInfo.active,true);
+    assert.equal(f.resultLosePairs.string,'棋盘剩余 4 对');assert.equal(f.resultLoseTargets.string,'连续目标 2/5');
+    assert.equal(f.resultClosedGate.active,true);assert.equal(f.resultOpenGate.active,false);
+    assert.equal(f.resultPetAnimation.played.at(-1),'pet_waiting_v2');
+    assert.equal(f.resultRestartLabel.string,'重新挑战');assert.equal(f.resultButtonSprite.spriteFrame.name,'blue_button');
+    const board=JSON.stringify(f.controller.board);f.clickHint();f.clickShuffle();f.click({row:0,col:0});
+    assert.equal(JSON.stringify(f.controller.board),board,'result state locks board and tools');
+    assert.equal(f.restartButton.events.get('touchend').length,1);
+    f.restartButton.emit('touchend');
+    assert.equal(f.controller.state,'playing');assert.equal(f.resultPanel.active,false);
+    assert.equal(f.controller.targetsCompleted,0);assert.equal(f.controller.pairsLeft,18);
+    assert.equal(f.resultPetAnimation.stopCount,2,'stop result animation on initial and replay restart');
+    f.controller.onDestroy();assert.equal(f.restartButton.events.get('touchend').length,0);
+});
+
+test('ordered-target and board-clear wins show the right text, time, gate, and button image',async()=>{
+    const f=fixture();await f.controller.start();
+    f.controller.targetTypes=[1,2,3,4,5];setPairs(f,[1,2,3,4,5,6]);
+    f.controller.update(36.8);
+    for(let i=0;i<5;i++)matchPair(f,i);
+    assert.equal(f.resultTitle.string,'救援成功！');assert.equal(f.resultMessage.string,'连续完成5次正确配对');
+    assert.equal(f.resultWinTime.string,'剩余时间 09 秒');
+    assert.equal(f.resultWinInfo.active,true);assert.equal(f.resultLoseInfo.active,false);
+    assert.equal(f.resultClosedGate.active,false);assert.equal(f.resultOpenGate.active,true);
+    assert.equal(f.resultPetAnimation.played.at(-1),'pet_rescued_v2');
+    assert.equal(f.resultRestartLabel.string,'再救一次');assert.equal(f.resultButtonSprite.spriteFrame.name,'green_button');
+    f.restartButton.emit('touchend');f.controller.update(46);
+    assert.equal(f.resultButtonSprite.spriteFrame.name,'blue_button');
+    f.restartButton.emit('touchend');setPairs(f,[6]);matchPair(f,0);
+    assert.equal(f.resultMessage.string,'全部水果已清空');
+    assert.equal(f.resultButtonSprite.spriteFrame.name,'green_button');
+    assert.equal(f.resultWinInfo.active,true);assert.equal(f.resultLoseInfo.active,false);
+});
+
+test('matching no longer displays the NiceMatch popup',async()=>{
+    const f=fixture();await f.controller.start();setPairs(f,[1,2]);matchPair(f,0);
+    assert.equal(f.root.getChildByName('NiceMatch').active,false);
+    assert.equal(f.controller.pending.some(item=>item.delay===0.45),false);
 });
 test('fruit clicks pulse 1 to 1.1 to 1 without scaling the tile or board, including rapid clicks',async()=>{
     const f=fixture();await f.controller.start();

@@ -1,5 +1,5 @@
 import {
-    _decorator, Animation, AudioClip, AudioSource, Color, Component, Graphics, input, Input, instantiate, Label,
+    _decorator, Animation, AudioClip, AudioSource, BlockInputEvents, Button, Color, Component, Graphics, input, Input, instantiate, Label,
     Layers, Layout, Node, Prefab, ProgressBar, resources, Sprite, SpriteFrame, UITransform, Vec3,
 } from 'cc';
 import { createBoard, findHint, findPath, shuffleBoard } from './LinkRules';
@@ -52,7 +52,7 @@ export class GameController extends Component {
     artDirectory = 'Picture/concept_ui';
 
     /**
-     * 编辑器制作的结算面板；优先使用手动绑定，其次查找 GameRoot 下的默认名称。
+     * 编辑器制作的结算面板；优先使用手动绑定，其次查找 GameRoot 或其父节点下的默认名称。
      * 面板可为空，游戏仍能完成结算；若存在 InstructionLabel，则在其中显示结果。
      * 控制器只切换面板显隐和更新文字，不负责创建结算卡片或调整其布局。
      */
@@ -63,13 +63,27 @@ export class GameController extends Component {
     @property(Label)
     resultTitle: Label | null = null;
 
-    /** 结算说明，显示通关剩余秒数或失败时剩余对数；默认查找 Message。 */
+    /** 结算说明，显示通关方式或失败鼓励文案；默认查找 Message。 */
     @property(Label)
     resultMessage: Label | null = null;
 
-    /** 重开按钮；由 bindResultPanel 注册 TOUCH_END，不需要额外配置同一重开事件。 */
+    /** 重开按钮；自动注册 Button 点击事件，无 Button 时兼容 TOUCH_END。 */
     @property({ type: Node, tooltip: 'Your result panel restart button; the controller binds its touch event.' })
     restartButton: Node | null = null;
+
+    @property({ type: SpriteFrame, tooltip: 'Blue button image used on the timeout result.' })
+    resultLoseButtonFrame: SpriteFrame | null = null;
+
+    private resultWinInfo: Node | null = null;
+    private resultLoseInfo: Node | null = null;
+    private resultWinTime: Label | null = null;
+    private resultLoseLabels: Label[] = [];
+    private resultRestartLabel: Label | null = null;
+    private resultButtonSprite: Sprite | null = null;
+    private resultButtonFrame: SpriteFrame | null = null;
+    private resultPetAnimation: Animation | null = null;
+    private resultClosedGate: Node | null = null;
+    private resultOpenGate: Node | null = null;
 
     /** 所有交互入口先检查状态，避免加载未完成或动画中途修改棋盘。 */
     private state: GameState = 'loading';
@@ -102,9 +116,14 @@ export class GameController extends Component {
     private instruction: Label | null = null;
     private progressFill: Sprite | null = null;
     private timeProgressBar: ProgressBar | null = null;
-    private niceMatch: Node | null = null;
+    private progressFillFrame: SpriteFrame | null = null;
+    private timeWarningFrame: SpriteFrame | null = null;
     private hintButton: Node | null = null;
     private shuffleButton: Node | null = null;
+    private shuffleCountLabel: Label | null = null;
+    private shufflesLeft = 1;
+    private shuffleEvent: string = Node.EventType.TOUCH_END;
+    private restartEvent: string = Node.EventType.TOUCH_END;
     /** 独立特效层中的连线画笔，避免把连线节点放进棋盘网格布局。 */
     private line: Graphics | null = null;
     private audioClips: Record<string, AudioClip> = {};
@@ -132,11 +151,20 @@ export class GameController extends Component {
             this.progressFill = hud?.getChildByName('ProgressTrack')?.getChildByName('ProgressFill')?.getComponent(Sprite) ?? null;
             const timeTrack = hud?.getChildByName('progress_track') ?? hud?.getChildByName('ProgressTrack');
             this.timeProgressBar = timeTrack?.getComponent(ProgressBar) ?? null;
-            this.niceMatch = this.node.getChildByName('NiceMatch');
-            if (this.niceMatch) this.niceMatch.active = false;
+            this.progressFill = this.timeProgressBar?.barSprite ?? this.progressFill;
+            this.progressFillFrame = this.progressFill?.spriteFrame ?? null;
+            // 换图时沿用进度条宽度，避免 Sprite 按图片原尺寸重新撑满。
+            if (this.progressFill) this.progressFill.sizeMode = Sprite.SizeMode.CUSTOM;
+            // 红条节点只提供场景预加载的图片；实际仍由原来的填充条控制长度。
+            const redFill = hud?.getChildByName('progress_fill_red') ?? timeTrack?.getChildByName('progress_fill_red');
+            this.timeWarningFrame = redFill?.getComponent(Sprite)?.spriteFrame ?? null;
+            if (redFill) redFill.active = false;
+            const niceMatch = this.node.getChildByName('NiceMatch');
+            if (niceMatch) niceMatch.active = false;
             this.setInstruction('Loading fruits...');
             // 兼容场景中已有的拼写 ResulePanel，编辑器显式绑定的引用优先。
-            this.resultPanel = this.resultPanel ?? this.node.getChildByName('ResultPanel') ?? this.node.getChildByName('ResulePanel');
+            this.resultPanel = this.resultPanel ?? this.node.getChildByName('ResultPanel') ?? this.node.getChildByName('ResulePanel')
+                ?? this.node.parent?.getChildByName('ResultPanel') ?? this.node.parent?.getChildByName('ResulePanel') ?? null;
             if (this.resultPanel) this.resultPanel.active = false;
 
             await this.loadFruits();
@@ -153,8 +181,10 @@ export class GameController extends Component {
             this.hintButton = this.node.getChildByName('HintButton');
             // 兼容已有场景的 ShuffeButton 拼写，不要求为了接入脚本重新命名节点。
             this.shuffleButton = this.node.getChildByName('ShuffleButton') ?? this.node.getChildByName('ShuffeButton');
+            this.shuffleCountLabel = this.shuffleButton?.getChildByName('x1')?.getComponent(Label) ?? null;
+            this.shuffleEvent = this.shuffleButton?.getComponent(Button) ? Button.EventType.CLICK : Node.EventType.TOUCH_END;
             this.hintButton?.on(Node.EventType.TOUCH_END, this.requestHint, this);
-            this.shuffleButton?.on(Node.EventType.TOUCH_END, this.requestShuffle, this);
+            this.shuffleButton?.on(this.shuffleEvent, this.requestShuffle, this);
             // 使用 Sprite 的水平填充比例显示时间；这里只配置填充模式，实际比例由 HUD 更新。
             if (!this.timeProgressBar && this.progressFill) {
                 this.progressFill.type = Sprite.Type.FILLED;
@@ -359,15 +389,19 @@ export class GameController extends Component {
         this.unscheduleAllCallbacks();
         this.clearSelection();
         this.line?.clear();
-        if (this.niceMatch) this.niceMatch.active = false;
         if (this.resultPanel) this.resultPanel.active = false;
+        this.resultPetAnimation?.stop();
         const plan = createBoard(ROWS, COLS, FRUITS.length);
         this.board = plan.board;
         // solution 第一对在初始棋盘即可消除；后面的配对可能依赖先前消除，不能任取。
         const first = plan.solution[0].a;
         const firstTarget = this.board[first.row][first.col];
+        // 每种水果只放入两个候选，抽取后移除，首项目标也计入两次上限。
+        const targetPool = FRUITS.map((_, index) => index + 1);
+        targetPool.push(...targetPool);
         this.targetTypes = this.targetSprites.map((sprite, index) => {
-            const type = index === 0 ? firstTarget : Math.floor(Math.random() * FRUITS.length) + 1;
+            const targetIndex = index === 0 ? targetPool.indexOf(firstTarget) : Math.floor(Math.random() * targetPool.length);
+            const [type] = targetPool.splice(targetIndex, 1);
             sprite.sizeMode = Sprite.SizeMode.CUSTOM;
             sprite.spriteFrame = this.fruitFrames[type - 1];
             return type;
@@ -377,6 +411,8 @@ export class GameController extends Component {
         this.setPetRescued(false);
         this.secondsLeft = this.roundSeconds;
         this.pairsLeft = ROWS * COLS / 2;
+        this.shufflesLeft = 1;
+        this.updateShuffleButton();
         this.renderBoard();
         this.state = 'playing';
         this.startMusic();
@@ -454,11 +490,6 @@ export class GameController extends Component {
             this.playSound(sound);
             this.state = 'playing';
             this.setInstruction('Match the fruits!');
-            // NiceMatch 只是可选的短时反馈；不影响棋盘数据、回合状态或剩余时间。
-            if (this.niceMatch) {
-                this.niceMatch.active = true;
-                this.scheduleOnce(() => { if (this.niceMatch?.isValid) this.niceMatch.active = false; }, 0.45);
-            }
             // 初始棋盘虽有完整解法，玩家改变消除顺序仍可能无路可走，需检测并自动洗牌。
             if (!findHint(this.board)) this.shuffleRemaining('No moves left. Board shuffled!');
         }, 0.20);
@@ -484,12 +515,21 @@ export class GameController extends Component {
         this.scheduleOnce(this.clearHint, 1.2);
     }
 
-    /** 手动洗牌按钮入口；动画、加载和结算期间忽略操作，避免中途更换配对对象。 */
+    /** 每局只允许一次手动洗牌；自动解死局不消耗该次数。 */
     requestShuffle(): void {
-        if (this.state === 'playing') {
-            this.unlockAudio();
-            this.shuffleRemaining('Board shuffled!');
-        }
+        if (this.state !== 'playing' || this.shufflesLeft === 0) return;
+        this.unlockAudio();
+        this.shuffleRemaining('Board shuffled!');
+        this.shufflesLeft--;
+        this.updateShuffleButton();
+    }
+
+    private updateShuffleButton(): void {
+        if (this.shuffleCountLabel) this.shuffleCountLabel.string = `x${this.shufflesLeft}`;
+        const button = this.shuffleButton?.getComponent(Button);
+        if (button) button.interactable = this.shufflesLeft > 0;
+        const icon = this.shuffleButton?.getChildByName('Icon')?.getComponent(Sprite);
+        if (icon) icon.grayscale = this.shufflesLeft === 0;
     }
 
     /**
@@ -549,6 +589,15 @@ export class GameController extends Component {
         const timeRatio = Math.max(0, Math.min(1, this.secondsLeft / this.roundSeconds));
         if (this.timeProgressBar) this.timeProgressBar.progress = timeRatio;
         else if (this.progressFill) this.progressFill.fillRange = timeRatio;
+        if (this.progressFill) {
+            // 用剩余时间计算闪烁相位，低帧率和消除动画不会积累定时任务。
+            const halfPeriod = this.secondsLeft < 5 ? 0.15 : 0.4;
+            const elapsed = (this.secondsLeft < 5 ? 5 : 10) - this.secondsLeft;
+            const warning = (this.state === 'playing' || this.state === 'resolving')
+                && this.secondsLeft > 0 && this.secondsLeft < 10
+                && Math.floor(elapsed / halfPeriod) % 2 === 0;
+            this.progressFill.spriteFrame = warning && this.timeWarningFrame ? this.timeWarningFrame : this.progressFillFrame;
+        }
     }
 
     /** 统一更新场景中的说明文本；没有 InstructionLabel 时忽略，不影响规则执行。 */
@@ -601,6 +650,7 @@ export class GameController extends Component {
      */
     private finish(won: boolean): void {
         this.state = won ? 'won' : 'lost';
+        this.updateHUD();
         this.musicSource?.stop();
         this.musicStarted = false;
         this.playSound(won ? 'rescue_win' : 'time_up');
@@ -608,15 +658,27 @@ export class GameController extends Component {
         this.clearSelection();
         this.tiles.forEach(tile => tile.cancelAnimation());
         this.line?.clear();
-        if (this.niceMatch) this.niceMatch.active = false;
         this.setPetRescued(won);
-        const title = won ? (this.pairsLeft === 0 ? 'BOARD CLEARED!' : 'RESCUE COMPLETE!') : 'TIME IS UP';
+        const title = won ? '救援成功！' : '时间到啦';
         this.setInstruction(title);
         if (this.resultTitle) this.resultTitle.string = title;
         if (this.resultMessage) this.resultMessage.string = won
-            ? `Great job! ${Math.ceil(this.secondsLeft)} seconds left.`
-            : `${this.pairsLeft} pairs left. Try again!`;
+            ? (this.pairsLeft === 0 ? '全部水果已清空' : '连续完成5次正确配对')
+            : '小猫还在等你，再试一次吧！';
+        if (this.resultWinInfo) this.resultWinInfo.active = won;
+        if (this.resultLoseInfo) this.resultLoseInfo.active = !won;
+        const seconds = Math.ceil(this.secondsLeft);
+        if (this.resultWinTime) this.resultWinTime.string = `剩余时间 ${seconds < 10 ? '0' : ''}${seconds} 秒`;
+        // LoseInfo 中两个 hud_panel 沿用编辑器顺序：剩余对数、连续目标。
+        if (this.resultLoseLabels[0]) this.resultLoseLabels[0].string = `棋盘剩余 ${this.pairsLeft} 对`;
+        if (this.resultLoseLabels[1]) this.resultLoseLabels[1].string = `连续目标 ${this.targetsCompleted}/${this.targetTypes.length}`;
+        if (this.resultRestartLabel) this.resultRestartLabel.string = won ? '再救一次' : '重新挑战';
+        if (this.resultButtonSprite) this.resultButtonSprite.spriteFrame = !won && this.resultLoseButtonFrame
+            ? this.resultLoseButtonFrame : this.resultButtonFrame;
+        if (this.resultClosedGate) this.resultClosedGate.active = !won;
+        if (this.resultOpenGate) this.resultOpenGate.active = won;
         if (this.resultPanel) this.resultPanel.active = true;
+        this.resultPetAnimation?.play(won ? 'pet_rescued_v2' : 'pet_waiting_v2');
     }
 
     /**
@@ -629,11 +691,30 @@ export class GameController extends Component {
         const panel = this.resultPanel;
         if (!panel) return;
         // 支持 Card 子容器；没有 Card 时直接在面板下查找默认名称。
-        const card = panel.getChildByName('Card') ?? panel;
+        const card = panel.getChildByName('Card') ?? this.resultTitle?.node.parent ?? panel;
         this.resultTitle = this.resultTitle ?? card.getChildByName('Title')?.getComponent(Label) ?? null;
         this.resultMessage = this.resultMessage ?? card.getChildByName('Message')?.getComponent(Label) ?? null;
         this.restartButton = this.restartButton ?? card.getChildByName('RestartButton');
-        this.restartButton?.on(Node.EventType.TOUCH_END, this.restart, this);
+        this.resultRestartLabel = this.restartButton?.getChildByName('Label')?.getComponent(Label) ?? null;
+        this.resultButtonSprite = this.restartButton?.getChildByName('button_hint_base')?.getComponent(Sprite) ?? null;
+        this.resultButtonFrame = this.resultButtonSprite?.spriteFrame ?? null;
+        if (this.resultButtonSprite) this.resultButtonSprite.sizeMode = Sprite.SizeMode.CUSTOM;
+        const info = card.getChildByName('InfoRow');
+        this.resultWinInfo = info?.getChildByName('WinInfo') ?? null;
+        this.resultLoseInfo = info?.getChildByName('LoseInfo') ?? null;
+        this.resultWinTime = this.resultWinInfo?.getChildByName('Label')?.getComponent(Label) ?? null;
+        this.resultLoseLabels = (this.resultLoseInfo?.children ?? [])
+            .map(node => node.getChildByName('Label')?.getComponent(Label) ?? null)
+            .filter((label): label is Label => label !== null);
+        const display = card.getChildByName('PetDisplay');
+        const pet = display?.getChildByName('PetHUD')?.getChildByName('Pet') ?? display;
+        this.resultPetAnimation = pet?.getChildByName('rescued_00')?.getComponent(Animation) ?? null;
+        this.resultClosedGate = pet?.getChildByName('gate_closed_front') ?? null;
+        this.resultOpenGate = pet?.getChildByName('gate_open_front') ?? null;
+        const mask = panel.getChildByName('Mask');
+        if (mask && !mask.getComponent(BlockInputEvents)) mask.addComponent(BlockInputEvents);
+        this.restartEvent = this.restartButton?.getComponent(Button) ? Button.EventType.CLICK : Node.EventType.TOUCH_END;
+        this.restartButton?.on(this.restartEvent, this.restart, this);
         panel.active = false;
     }
 
@@ -660,11 +741,12 @@ export class GameController extends Component {
         input.off(Input.EventType.MOUSE_UP, this.unlockAudio, this);
         this.musicSource?.stop();
         this.soundSource?.stop();
+        this.resultPetAnimation?.stop();
         // 清理调度任务、格子回调和按钮监听，避免场景退出后仍触发旧控制器。
         this.unscheduleAllCallbacks();
         this.tiles.forEach(tile => tile.detach());
         this.hintButton?.off(Node.EventType.TOUCH_END, this.requestHint, this);
-        this.shuffleButton?.off(Node.EventType.TOUCH_END, this.requestShuffle, this);
-        this.restartButton?.off(Node.EventType.TOUCH_END, this.restart, this);
+        this.shuffleButton?.off(this.shuffleEvent, this.requestShuffle, this);
+        this.restartButton?.off(this.restartEvent, this.restart, this);
     }
 }
